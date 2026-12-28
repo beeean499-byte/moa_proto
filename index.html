@@ -10,8 +10,8 @@
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <!-- 상단 띠배너 -->
-  <div class="top-notice">
+  <!-- PC 전용 상단 띠배너 -->
+  <div class="top-notice pc-only-block">
     실시간 매칭 · <strong>수수료 0원 직거래</strong> · 현직 대행사 대표 3인 직접 심사
   </div>
 
@@ -19,7 +19,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a href="#top" class="brand">
-        <span class="brand-icon">⚡</span>
+        <span class="brand-icon">⚙️</span>
         <span class="brand-name">실행사모아</span>
         <span class="brand-badge">실모</span>
       </a>
@@ -44,8 +44,8 @@
     <!-- 모바일 검색창 -->
     <div class="container mobile-search-wrap">
       <div class="search-box">
+        <span class="search-ico">🔍</span>
         <input type="text" id="mobileSearchInput" placeholder="실행사, 마케팅 분야 검색" />
-        <button type="button" id="mobileSearchBtn" aria-label="검색">🔍</button>
       </div>
     </div>
   </header>
@@ -54,34 +54,35 @@
   <section id="top" class="hero">
     <div class="container hero-grid">
       <div class="hero-left">
-        <div class="hero-pill">현직 대행사 대표 3인 전수 검증 · 마진 0% 직거래</div>
+        <div class="hero-pill">현직 대행사 대표 직접 검증 · 수수료 0원</div>
         <h1 class="hero-title">
           광고비 거품 빼고,<br />
           <span>검증된 실행사</span>와 직접 거래하세요!
         </h1>
 
-        <ul class="hero-checks">
+        <ul class="hero-checks pc-only-flex">
           <li>✔ 검증된 업체만 연결</li>
           <li>✔ 중개수수료 <strong>완전 무료</strong></li>
           <li>✔ 대행사 대표 직접 심사</li>
         </ul>
 
+        <!-- 4열 통계 (PC·모바일 모두 4열 한 줄) -->
         <div class="stats-grid">
           <div class="stat-card">
             <strong>412곳</strong>
-            <span>심사 신청</span>
+            <span>검증된 실행사</span>
           </div>
           <div class="stat-card">
             <strong>97곳</strong>
-            <span>인증 통과</span>
+            <span>최근 신규 입점</span>
           </div>
           <div class="stat-card">
             <strong>23.5%</strong>
-            <span>통과율</span>
+            <span>심사 통과율</span>
           </div>
           <div class="stat-card">
             <strong>1,860건</strong>
-            <span>누적 문의</span>
+            <span>매칭 성공 사례</span>
           </div>
         </div>
       </div>
@@ -90,37 +91,73 @@
       <div class="recommend-card">
         <h2>1분 맞춤 실행사 추천받기</h2>
 
-        <div class="rec-group">
-          <label>🎯 홍보 분야</label>
-          <div class="chip-list" data-group="field">
-            <button type="button" class="chip active" data-val="블로그">블로그</button>
-            <button type="button" class="chip" data-val="인스타">인스타</button>
-            <button type="button" class="chip" data-val="유튜브">유튜브</button>
-            <button type="button" class="chip" data-val="쇼핑">쇼핑몰</button>
-            <button type="button" class="chip" data-val="상위노출">키워드</button>
-            <button type="button" class="chip" data-val="리뷰">리뷰·카페</button>
+        <!-- PC용 칩 선택 -->
+        <div class="rec-pc-groups">
+          <div class="rec-group">
+            <label>🎯 홍보 분야</label>
+            <div class="chip-list" data-group="field">
+              <button type="button" class="chip active" data-val="블로그">블로그</button>
+              <button type="button" class="chip" data-val="인스타">인스타</button>
+              <button type="button" class="chip" data-val="유튜브">유튜브</button>
+              <button type="button" class="chip" data-val="쇼핑">쇼핑몰</button>
+              <button type="button" class="chip" data-val="상위노출">키워드</button>
+              <button type="button" class="chip" data-val="리뷰">리뷰·카페</button>
+            </div>
+          </div>
+
+          <div class="rec-group">
+            <label>📈 마케팅 목표</label>
+            <div class="chip-list" data-group="goal">
+              <button type="button" class="chip active" data-val="매출 증가">매출 증가</button>
+              <button type="button" class="chip" data-val="브랜드 인지">브랜드 인지</button>
+              <button type="button" class="chip" data-val="트래픽 유입">트래픽 유입</button>
+              <button type="button" class="chip" data-val="리뷰 형성">리뷰 형성</button>
+              <button type="button" class="chip" data-val="CPA 확보">CPA 확보</button>
+            </div>
+          </div>
+
+          <div class="rec-group">
+            <label>💳 예상 월 예산</label>
+            <div class="chip-list" data-group="budget">
+              <button type="button" class="chip active" data-val="50만원 이하">50만원 이하</button>
+              <button type="button" class="chip" data-val="100만원대">100만원대</button>
+              <button type="button" class="chip" data-val="300만원대">300만원대</button>
+              <button type="button" class="chip" data-val="500만원대">500만원대</button>
+              <button type="button" class="chip" data-val="1000만원 이상">1000만원 이상</button>
+            </div>
           </div>
         </div>
 
-        <div class="rec-group">
-          <label>📈 마케팅 목표</label>
-          <div class="chip-list" data-group="goal">
-            <button type="button" class="chip active" data-val="매출 증가">매출 증가</button>
-            <button type="button" class="chip" data-val="브랜드 인지">브랜드 인지</button>
-            <button type="button" class="chip" data-val="트래픽 유입">트래픽 유입</button>
-            <button type="button" class="chip" data-val="리뷰 형성">리뷰 형성</button>
-            <button type="button" class="chip" data-val="CPA 확보">CPA 확보</button>
+        <!-- 모바일 시안용 3열 컴팩트 선택 -->
+        <div class="rec-mobile-grid">
+          <div class="rec-select-box">
+            <label for="mField">카테고리</label>
+            <select id="mField">
+              <option value="블로그">블로그·SNS</option>
+              <option value="인스타">인스타·릴스</option>
+              <option value="상위노출">검색 상위노출</option>
+              <option value="네이버쇼핑">네이버 쇼핑</option>
+              <option value="쿠팡쇼핑">쿠팡 쇼핑</option>
+              <option value="리뷰">리뷰·평판</option>
+              <option value="CPA">성과형(CPA)</option>
+            </select>
           </div>
-        </div>
-
-        <div class="rec-group">
-          <label>💳 예상 월 예산</label>
-          <div class="chip-list" data-group="budget">
-            <button type="button" class="chip active" data-val="50만원 이하">50만원 이하</button>
-            <button type="button" class="chip" data-val="100만원대">100만원대</button>
-            <button type="button" class="chip" data-val="300만원대">300만원대</button>
-            <button type="button" class="chip" data-val="500만원대">500만원대</button>
-            <button type="button" class="chip" data-val="1000만원 이상">1000만원 이상</button>
+          <div class="rec-select-box">
+            <label for="mGoal">마케팅 목표</label>
+            <select id="mGoal">
+              <option value="매출 증가">브랜딩·판매</option>
+              <option value="문의 증가">문의·DB 확보</option>
+              <option value="리뷰 형성">리뷰·평판</option>
+              <option value="트래픽 유입">트래픽 유입</option>
+            </select>
+          </div>
+          <div class="rec-select-box">
+            <label for="mBudget">예산</label>
+            <select id="mBudget">
+              <option value="100만원 이하">100만원 이하</option>
+              <option value="300만원대">300만원대</option>
+              <option value="500만원 이상">500만원 이상</option>
+            </select>
           </div>
         </div>
 
@@ -131,100 +168,99 @@
     </div>
   </section>
 
-  <!-- 마케팅 실행사 찾기 (7개 카테고리) -->
+  <!-- 마케팅 실행사 찾기 -->
   <section id="categories" class="section">
     <div class="container">
       <div class="section-head">
         <div>
           <h2>마케팅 실행사 찾기</h2>
-          <p>전문 분야별로 쉽게 찾아보세요</p>
+          <p class="pc-only-block">전문 분야별로 쉽게 찾아보세요</p>
         </div>
         <button type="button" id="resetFilterBtn" class="btn-reset" hidden>전체 보기 ↺</button>
       </div>
 
       <div class="category-grid">
         <button type="button" class="cat-card cat-peach" data-cat="블로그">
-          <span class="cat-title">블로그·체험단</span>
           <span class="cat-icon">📝</span>
+          <span class="cat-title">블로그·체험단</span>
         </button>
         <button type="button" class="cat-card cat-mint" data-cat="리뷰">
+          <span class="cat-icon">👍</span>
           <span class="cat-title">리뷰·평판 관리</span>
-          <span class="cat-icon">⭐</span>
         </button>
-        <button type="button" class="cat-card cat-lemon" data-cat="상위노출">
-          <span class="cat-title">네이버 검색<br />상위노출</span>
+        <button type="button" class="cat-card cat-sky" data-cat="상위노출">
           <span class="cat-icon">🔍</span>
+          <span class="cat-title">네이버 검색<br />상위노출</span>
         </button>
-        <button type="button" class="cat-card cat-pink" data-cat="인스타">
-          <span class="cat-title">인스타·SNS</span>
+        <button type="button" class="cat-card cat-lavender" data-cat="인스타">
           <span class="cat-icon">📸</span>
+          <span class="cat-title">인스타·SNS</span>
         </button>
-        <button type="button" class="cat-card cat-sky" data-cat="네이버쇼핑">
+        <button type="button" class="cat-card cat-lemon" data-cat="네이버쇼핑">
+          <span class="cat-icon">🛒</span>
           <span class="cat-title">네이버 쇼핑</span>
-          <span class="cat-icon">🛍️</span>
         </button>
-        <button type="button" class="cat-card cat-lavender" data-cat="쿠팡쇼핑">
+        <button type="button" class="cat-card cat-peach" data-cat="쿠팡쇼핑">
+          <span class="cat-icon">📦</span>
           <span class="cat-title">쿠팡 쇼핑</span>
-          <span class="cat-icon">🚚</span>
         </button>
         <button type="button" class="cat-card cat-sage" data-cat="CPA">
-          <span class="cat-title">성과형 광고<br />(CPA)</span>
           <span class="cat-icon">🎯</span>
+          <span class="cat-title">성과형 광고<br />(CPA)</span>
         </button>
       </div>
     </div>
   </section>
 
-  <!-- 대표 인증 프리미엄 실행사 -->
-  <section id="agencies" class="section section-alt">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <h2>대표 인증 프리미엄 실행사</h2>
-          <p id="filterStatusText">현직 대행사 대표 3인의 5단계 심사를 통과한 직거래 파트너입니다.</p>
-        </div>
-      </div>
-
-      <div class="agency-grid" id="agencyGrid"></div>
-    </div>
-  </section>
-
-  <!-- 5단계 검증기준 -->
-  <section id="verify" class="section">
-    <div class="container">
-      <div class="section-head">
-        <div>
+  <!-- 모바일 시안 전용 2열 요약 (이렇게 검증합니다 + 대표 인증 실행사) / PC에서는 각각 분리 표시 -->
+  <section id="verify" class="section section-alt">
+    <div class="container dual-mobile-wrap">
+      <!-- 왼쪽: 이렇게 검증합니다 -->
+      <div class="verify-card-wrap">
+        <div class="section-head compact-head">
           <h2>이렇게 검증합니다</h2>
-          <p>실행사모아는 아무 업체나 입점시키지 않습니다</p>
+          <p class="pc-only-block">실행사모아는 아무 업체나 입점시키지 않습니다</p>
+        </div>
+
+        <div class="verify-grid">
+          <div class="verify-step">
+            <span class="step-num">01</span>
+            <h3>서류 검토</h3>
+            <p>사업자·실적·세금계산서 발행 가능 여부 전수 검토</p>
+          </div>
+          <div class="verify-step">
+            <span class="step-num">02</span>
+            <h3>대표 인터뷰</h3>
+            <p>현직 대행사 대표 3인이 실무 역량 직접 인터뷰</p>
+          </div>
+          <div class="verify-step">
+            <span class="step-num">03</span>
+            <h3>실적 검증</h3>
+            <p>상위노출·매출·전환율 실제 캠페인 데이터 검증</p>
+          </div>
+          <div class="verify-step">
+            <span class="step-num">04</span>
+            <h3>레퍼런스 확인</h3>
+            <p>기존 광고주 재계약률 및 불만 이력 크로스 체크</p>
+          </div>
+          <div class="verify-step highlight">
+            <span class="step-num">05</span>
+            <h3>최종 인증</h3>
+            <p>통과율 23.5% · 대표 인증 배지 부여</p>
+          </div>
         </div>
       </div>
 
-      <div class="verify-grid">
-        <div class="verify-step">
-          <span class="step-num">01</span>
-          <h3>서류 검토</h3>
-          <p>사업자·실적·세금계산서 발행 가능 여부 전수 검토</p>
+      <!-- 오른쪽: 대표 인증 프리미엄 실행사 -->
+      <div id="agencies" class="agencies-card-wrap">
+        <div class="section-head compact-head">
+          <div>
+            <h2>대표 인증 프리미엄 실행사</h2>
+            <p id="filterStatusText" class="pc-only-block">현직 대행사 대표 3인의 5단계 심사를 통과한 직거래 파트너입니다.</p>
+          </div>
         </div>
-        <div class="verify-step">
-          <span class="step-num">02</span>
-          <h3>대표 인터뷰</h3>
-          <p>현직 대행사 대표 3인이 실무 역량 직접 인터뷰</p>
-        </div>
-        <div class="verify-step">
-          <span class="step-num">03</span>
-          <h3>실적 검증</h3>
-          <p>상위노출·매출·전환율 실제 캠페인 데이터 검증</p>
-        </div>
-        <div class="verify-step">
-          <span class="step-num">04</span>
-          <h3>레퍼런스 확인</h3>
-          <p>기존 광고주 재계약률 및 불만 이력 크로스 체크</p>
-        </div>
-        <div class="verify-step highlight">
-          <span class="step-num">05</span>
-          <h3>최종 인증</h3>
-          <p>통과율 23.5% · 대표 인증 배지 부여 및 직거래 오픈</p>
-        </div>
+
+        <div class="agency-grid" id="agencyGrid"></div>
       </div>
     </div>
   </section>
