@@ -1,590 +1,901 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="artifact-type" content="dashboard">
-<meta name="design-style" content="showroom">
-<title>실행사모아 (실모) — PC & 모바일 인터랙티브 시안 프로토타입</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
-<link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>실행사모아 (실모) | 현직 대행사 대표가 검증한 마케팅 실행사 직거래 플랫폼</title>
+  <meta name="description" content="광고비 거품 빼고, 현직 대행사 대표가 5단계로 직접 검증한 마케팅 실행사와 수수료 0원 직거래하세요." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              900: '#0B132B',
+              800: '#132043',
+              700: '#1E293B',
+            },
+            brand: {
+              50: '#EFF6FF',
+              100: '#DBEAFE',
+              500: '#3B82F6',
+              600: '#2563EB',
+              700: '#1D4ED8',
+            },
+            amber: {
+              400: '#FBBF24',
+              500: '#F59E0B',
+              600: '#D97706',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif; color: #0F172A; background-color: #F8FAFC; }
+    .hero-gradient {
+      background: linear-gradient(135deg, #0B132B 0%, #172554 52%, #1D4ED8 100%);
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes tickerFade {
+      0%, 100% { opacity: 1; transform: translateY(0); }
+      45% { opacity: 1; transform: translateY(0); }
+      50% { opacity: 0; transform: translateY(-6px); }
+      55% { opacity: 0; transform: translateY(6px); }
+    }
+    .cat-card { transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
+    .cat-card:hover { transform: translateY(-3px); box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.12); }
+    .cat-card.active { ring: 2px solid #2563EB; border-color: #2563EB; box-shadow: 0 0 0 2px #2563EB; }
+    .choice-btn.selected {
+      background-color: #EFF6FF;
+      border-color: #2563EB;
+      color: #1D4ED8;
+      font-weight: 700;
+    }
+  </style>
 </head>
-<body>
+<body class="pb-20 md:pb-0">
 
-<!-- Fixed / Sticky Device Mode Toggle Bar -->
-<nav class="top-switcher-bar" aria-label="화면 보기 모드 전환">
-  <div class="top-switcher-inner">
-    <div class="switcher-brand">
-      <span class="switcher-brand-badge">실모 시안 프로토타입</span>
-      <span class="switcher-title">실행사모아 (실모) PC · 모바일 비교 뷰어</span>
-    </div>
-
-    <div class="device-toggle-group" role="tablist" aria-label="디바이스 프레임 선택">
-      <button type="button" id="btn-mode-pc" class="device-toggle-btn is-active" role="tab" aria-selected="true" onclick="switchDeviceMode('pc')">
-        <i data-lucide="monitor" aria-hidden="true"></i>
-        <span>PC 보기</span>
-      </button>
-      <button type="button" id="btn-mode-mobile" class="device-toggle-btn" role="tab" aria-selected="false" onclick="switchDeviceMode('mobile')">
-        <i data-lucide="smartphone" aria-hidden="true"></i>
-        <span>모바일 보기</span>
-      </button>
-    </div>
-
-    <div class="switcher-meta">
-      <button type="button" class="switcher-stat-pill" onclick="openSavedModal()">
-        <i data-lucide="heart" aria-hidden="true"></i>
-        <span>찜한 실행사</span>
-        <span id="top-saved-count" class="switcher-stat-count">0</span>
-      </button>
-      <button type="button" class="switcher-stat-pill" onclick="openInquiriesModal()">
-        <i data-lucide="file-text" aria-hidden="true"></i>
-        <span>문의 내역</span>
-        <span id="top-inquiry-count" class="switcher-stat-count">0</span>
-      </button>
+  <!-- 실시간 매칭 티커 바 -->
+  <div class="bg-slate-900 text-slate-200 text-xs py-2 px-4 border-b border-slate-800">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+      <div class="flex items-center gap-2 overflow-hidden whitespace-nowrap">
+        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-400 font-bold shrink-0">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span> 실시간 매칭
+        </span>
+        <span id="liveTickerText" class="truncate text-slate-300 font-medium">[블로그·체험단] 홍대 맛집 브랜드 체험단 20팀 매칭 완료 (3분 전)</span>
+      </div>
+      <div class="hidden md:flex items-center gap-4 text-slate-400 shrink-0">
+        <span>수수료 0원 직거래</span>
+        <span>•</span>
+        <span>현직 대행사 대표 3인 직접 심사</span>
+      </div>
     </div>
   </div>
-</nav>
 
-<main class="stage-main">
+  <!-- 상단 헤더 -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- 로고 -->
+      <a href="#" onclick="resetAllFilters()" class="flex items-center gap-2 shrink-0 group">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-brand-600 to-navy-900 flex items-center justify-center shadow-sm">
+          <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+        </div>
+        <div class="flex items-baseline gap-1.5">
+          <span class="text-xl font-extrabold tracking-tight text-slate-900">실행사모아</span>
+          <span class="text-[11px] font-bold px-1.5 py-0.5 rounded bg-brand-50 text-brand-600">실모</span>
+        </div>
+      </a>
 
-  <!-- =========================================================
-       PC VIEW (DESKTOP MONITOR + BROWSER FRAME)
-       ========================================================= -->
-  <section id="view-pc" class="device-view is-visible" aria-label="PC 시안 보기">
-    <div class="pc-monitor-shell">
-      <div class="pc-bezel">
-        <div class="pc-browser-window">
-          <!-- Browser Chrome -->
-          <div class="pc-browser-chrome">
-            <div class="chrome-dots" aria-hidden="true">
-              <span class="chrome-dot red"></span>
-              <span class="chrome-dot yellow"></span>
-              <span class="chrome-dot green"></span>
+      <!-- PC 내비게이션 -->
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-600">
+        <a href="#categories" class="hover:text-brand-600 transition">실행사 찾기</a>
+        <a href="#verification" class="hover:text-brand-600 transition">5단계 검증기준</a>
+        <a href="#premium" class="hover:text-brand-600 transition">대표 인증 업체</a>
+        <a href="#agency-cta" class="hover:text-brand-600 transition">입점·하청 안내</a>
+      </nav>
+
+      <!-- 검색창 (PC/태블릿) -->
+      <div class="hidden md:flex flex-1 max-w-sm relative">
+        <input id="pcSearchInput" type="text" placeholder="실행사명, 블로그, 상위노출, SNS 검색..."
+          class="w-full pl-10 pr-4 py-2 text-sm bg-slate-100 border border-transparent rounded-full focus:bg-white focus:border-brand-500 focus:outline-none transition" />
+        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+        </svg>
+      </div>
+
+      <!-- 우측 버튼 -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button onclick="openModal('quoteModal', '빠른 무료 견적 요청')" class="hidden sm:inline-flex items-center px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 rounded-lg transition">
+          견적 문의
+        </button>
+        <button onclick="openModal('partnerModal')" class="inline-flex items-center gap-1 px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-bold text-slate-950 bg-amber-400 hover:bg-amber-500 rounded-lg shadow-sm transition">
+          <span>입점문의</span>
+          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 모바일 검색창 -->
+    <div class="md:hidden px-4 pb-3">
+      <div class="relative">
+        <input id="mobileSearchInput" type="text" placeholder="실행사, 마케팅 분야, 키워드를 검색해보세요"
+          class="w-full pl-9 pr-4 py-2 text-sm bg-slate-100 border border-slate-200 rounded-full focus:bg-white focus:border-brand-500 focus:outline-none" />
+        <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <!-- 히어로 섹션 (대표 검증 + 직거래 가치 + 3문항 맞춤 추천 폼) -->
+  <section class="hero-gradient text-white relative overflow-hidden">
+    <div class="absolute inset-0 opacity-20 pointer-events-none" style="background-image: radial-gradient(circle at 20% 30%, #60A5FA 0%, transparent 45%), radial-gradient(circle at 80% 70%, #F59E0B 0%, transparent 40%);"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 md:py-16 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+
+        <!-- 좌측: 핵심 메시지 & 검증 통계 -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs sm:text-sm font-semibold text-amber-300">
+            <span>🔥</span>
+            <span>현직 대행사 대표 3인이 전수 검증 · 대행사 마진 0% 직거래</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-[44px] font-extrabold leading-[1.22] tracking-tight">
+            광고비 거품 빼고,<br />
+            <span class="text-amber-400">검증된 실행사</span>와 직접 거래하세요!
+          </h1>
+
+          <p class="text-sm sm:text-base text-slate-200 leading-relaxed max-w-xl">
+            사업자 정보, 최근 6개월 실제 집행 이력, 레퍼런스 고객 전화 확인, 샘플 결과물 검수까지
+            <strong class="text-white font-semibold">5단계 심사를 통과한 '진짜' 실행사</strong>만 소개합니다.
+          </p>
+
+          <!-- 신뢰 체크 뱃지 -->
+          <div class="flex flex-wrap gap-2 text-xs font-medium text-blue-100">
+            <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/10">✓ 실제 집행 이력 확인</span>
+            <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/10">✓ 레퍼런스 고객 전화 검증</span>
+            <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/10">✓ 어뷰징·재하청 업체 배제</span>
+          </div>
+
+          <!-- 심사 통계 그리드 -->
+          <div class="grid grid-cols-4 gap-2 sm:gap-4 pt-2 max-w-xl">
+            <div class="glass-card rounded-xl p-3 text-center sm:text-left">
+              <div class="text-lg sm:text-2xl font-extrabold text-white">412<span class="text-xs font-normal text-blue-200">곳</span></div>
+              <div class="text-[11px] text-slate-300 mt-0.5">심사 신청</div>
             </div>
-            <div class="chrome-url-bar">
-              <i data-lucide="lock" size="13" aria-hidden="true"></i>
-              <span>www.silmo.co.kr — 실행사모아 (실모) 공식 직거래 플랫폼</span>
+            <div class="glass-card rounded-xl p-3 text-center sm:text-left">
+              <div class="text-lg sm:text-2xl font-extrabold text-amber-400">97<span class="text-xs font-normal text-amber-200">곳</span></div>
+              <div class="text-[11px] text-slate-300 mt-0.5">인증 통과</div>
             </div>
-            <div class="chrome-actions">
-              <span>PC 웹 (1200px)</span>
+            <div class="glass-card rounded-xl p-3 text-center sm:text-left">
+              <div class="text-lg sm:text-2xl font-extrabold text-emerald-300">23.5<span class="text-xs font-normal">%</span></div>
+              <div class="text-[11px] text-slate-300 mt-0.5">심사 통과율</div>
+            </div>
+            <div class="glass-card rounded-xl p-3 text-center sm:text-left">
+              <div class="text-lg sm:text-2xl font-extrabold text-white">1,860<span class="text-xs font-normal text-blue-200">건</span></div>
+              <div class="text-[11px] text-slate-300 mt-0.5">누적 문의</div>
             </div>
           </div>
 
-          <!-- PC Website Content -->
-          <div class="pc-viewport-content">
-            <!-- PC Header -->
-            <header class="pc-site-header">
-              <button type="button" class="silmo-logo-btn" onclick="resetFilters()">
-                <svg width="36" height="36" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                  <rect width="40" height="40" rx="11" style="fill: var(--royal-blue-deep);"></rect>
-                  <circle cx="15" cy="20" r="7" style="stroke: var(--on-primary); stroke-width: 2.8;"></circle>
-                  <circle cx="25" cy="20" r="7" style="stroke: var(--royal-blue-glow); stroke-width: 2.8;"></circle>
-                </svg>
-                <span class="silmo-logo-text">
-                  <span class="silmo-brand-name">실행사모아</span>
-                  <span class="silmo-brand-short">(실모)</span>
-                </span>
-              </button>
-
-              <nav class="pc-nav-links" aria-label="PC 주 메뉴">
-                <button type="button" class="pc-nav-link" onclick="scrollToSection('pc-categories-section')">마케팅 실행사 찾기</button>
-                <button type="button" class="pc-nav-link" onclick="scrollToSection('pc-agencies-section')">추천 실행사</button>
-                <button type="button" class="pc-nav-link" onclick="openInfoModal('guarantee')">실모 안심 보증</button>
-                <button type="button" class="pc-nav-link" onclick="openInfoModal('commission')">수수료 0원 안내</button>
-              </nav>
-
-              <div class="pc-header-right">
-                <div class="search-field-wrap">
-                  <label for="pc-search-input" class="field-label-above">실행사 · 분야 통합검색</label>
-                  <div class="search-input-box">
-                    <span class="search-input-icon" aria-hidden="true"><i data-lucide="search" size="16"></i></span>
-                    <input type="text" id="pc-search-input" class="search-input" placeholder="업체명, 블로그, CPA 등 검색" oninput="handleSearchInput(this.value)">
-                    <button type="button" id="pc-search-clear" class="search-clear-btn" aria-label="검색어 지우기" onclick="clearSearch()">
-                      <i data-lucide="x" size="14" aria-hidden="true"></i>
-                    </button>
-                  </div>
-                </div>
-                <button type="button" class="btn-entry-cta" onclick="openEntryModal()">
-                  <i data-lucide="megaphone" size="16" aria-hidden="true"></i>
-                  <span>입점문의</span>
-                </button>
-              </div>
-            </header>
-
-            <div class="pc-inner-container">
-              <!-- PC Royal Blue Gradient Hero Banner -->
-              <section class="pc-hero-banner" aria-label="실행사모아 핵심 가치 배너">
-                <div class="pc-hero-top">
-                  <div>
-                    <span class="hero-eyebrow">
-                      <i data-lucide="sparkles" size="14" aria-hidden="true"></i>
-                      <span>수수료 0원 · 실행사 직거래 플랫폼</span>
-                    </span>
-                    <h1 class="pc-hero-title">거품 뺀 직거래 실행사,<br>10초 만에 매칭 끝!</h1>
-                    <p class="pc-hero-desc">불투명한 대행사 마진 없이, 7대 핵심 분야의 검증된 마케팅 실행사와 원가로 직접 소통하고 안전하게 계약하세요.</p>
-                    <div class="pc-hero-cta-row">
-                      <button type="button" class="btn-hero-white" onclick="scrollToSection('pc-agencies-section')">
-                        <span>추천 실행사 바로 보기</span>
-                        <i data-lucide="arrow-right" size="16" aria-hidden="true"></i>
-                      </button>
-                      <button type="button" class="btn-hero-ghost" onclick="openEntryModal()">
-                        <span>실행사 입점 신청</span>
-                      </button>
-                    </div>
-                  </div>
-
-                  <!-- Crisp Vector Marketing Illustration -->
-                  <div class="pc-hero-visual" aria-hidden="true">
-                    <svg width="260" height="176" viewBox="0 0 260 176" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <rect x="18" y="18" width="224" height="140" rx="18" style="fill: var(--hero-glass); stroke: var(--hero-glass-border); stroke-width: 1.5;"></rect>
-                      <rect x="34" y="36" width="88" height="12" rx="6" style="fill: var(--hero-pill-bg);"></rect>
-                      <rect x="34" y="58" width="128" height="8" rx="4" style="fill: var(--hero-glass-border);"></rect>
-                      <rect x="34" y="96" width="32" height="44" rx="6" style="fill: var(--hero-pill-bg);"></rect>
-                      <rect x="74" y="82" width="32" height="58" rx="6" style="fill: var(--hero-pill-bg);"></rect>
-                      <rect x="114" y="68" width="32" height="72" rx="6" style="fill: var(--on-primary);"></rect>
-                      <circle cx="194" cy="96" r="34" style="fill: var(--cta-amber);"></circle>
-                      <path d="M182 96L190 104L207 87" style="stroke: var(--on-primary); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round;"></path>
-                    </svg>
-                  </div>
-                </div>
-
-                <!-- 3 Hero Badges -->
-                <div class="pc-hero-badges">
-                  <button type="button" class="hero-badge-card" onclick="scrollToSection('pc-categories-section')">
-                    <span class="hero-badge-icon"><i data-lucide="layout-grid" size="20" aria-hidden="true"></i></span>
-                    <span>
-                      <strong class="hero-badge-title">분야별 검색</strong>
-                      <span class="hero-badge-sub">7대 마케팅 핵심 분야 맞춤 탐색</span>
-                    </span>
-                  </button>
-                  <button type="button" class="hero-badge-card" onclick="openInfoModal('commission')">
-                    <span class="hero-badge-icon"><i data-lucide="badge-percent" size="20" aria-hidden="true"></i></span>
-                    <span>
-                      <strong class="hero-badge-title">수수료 0원 직거래</strong>
-                      <span class="hero-badge-sub">중간 대행 마진 없는 실행사 원가</span>
-                    </span>
-                  </button>
-                  <button type="button" class="hero-badge-card" onclick="openInfoModal('guarantee')">
-                    <span class="hero-badge-icon"><i data-lucide="shield-check" size="20" aria-hidden="true"></i></span>
-                    <span>
-                      <strong class="hero-badge-title">실모 안심 보증</strong>
-                      <span class="hero-badge-sub">사전 검증 및 먹튀 방지 안전장치</span>
-                    </span>
-                  </button>
-                </div>
-              </section>
-
-              <!-- PC 7 Pastel Category Cards -->
-              <section id="pc-categories-section" aria-label="마케팅 실행사 찾기 카테고리">
-                <div class="section-head-row" style="margin-bottom: var(--space-md);">
-                  <div class="section-title-group">
-                    <h2>마케팅 실행사 찾기</h2>
-                    <p class="section-subtitle">원하는 분야를 클릭하면 해당 전문 실행사만 빠르게 필터링해 비교할 수 있습니다.</p>
-                  </div>
-                  <div class="filter-status-bar">
-                    <button type="button" id="pc-reset-cat-btn" class="active-filter-chip" style="display: none;" onclick="selectCategory('all')">
-                      <span id="pc-active-cat-text">선택됨</span>
-                      <i data-lucide="x" size="14" aria-hidden="true"></i>
-                    </button>
-                  </div>
-                </div>
-                <div id="pc-category-grid" class="pc-category-grid"></div>
-              </section>
-
-              <!-- PC 4-Column Recommended Agencies Grid -->
-              <section id="pc-agencies-section" aria-label="추천 실행사 리스트">
-                <div class="section-head-row" style="margin-bottom: var(--space-md);">
-                  <div class="section-title-group">
-                    <h2>추천 실행사 <span id="pc-result-count" style="color: var(--primary); font-size: 1rem;"></span></h2>
-                    <p class="section-subtitle">실모 사전 심사를 통과한 분야별 BEST 직거래 실행사입니다. 카드를 눌러 상세 단가를 확인하세요.</p>
-                  </div>
-                  <div class="sort-select-wrap">
-                    <label for="pc-sort-select" class="field-label-above">정렬 기준</label>
-                    <select id="pc-sort-select" class="sort-select" onchange="handleSortChange(this.value)">
-                      <option value="featured">추천순 (BEST 우선)</option>
-                      <option value="rating">평점 높은순</option>
-                      <option value="price">시작 단가 낮은순</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div id="pc-agency-grid" class="pc-agency-grid"></div>
-              </section>
-
-              <!-- PC Partner Banner -->
-              <section class="pc-partner-banner" aria-label="실행사 입점 안내">
-                <div>
-                  <h3>영업비 0원! 지금 실모에 입점하고 진성 광고주를 만나보세요</h3>
-                  <p>검증된 실행사를 위한 무료 입점 심사 및 실모 공식 인증 배지 우선 부여 혜택을 제공합니다.</p>
-                </div>
-                <button type="button" class="btn-entry-cta" onclick="openEntryModal()">
-                  <i data-lucide="send" size="16" aria-hidden="true"></i>
-                  <span>입점문의 바로가기</span>
-                </button>
-              </section>
-            </div>
+          <!-- PC CTA 버튼 -->
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="#categories" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-bold text-sm shadow-lg shadow-blue-900/30 transition">
+              <span>분야별 실행사 바로 찾기</span>
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+            </a>
+            <a href="#verification" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/20 transition">
+              <span>5단계 검증 기준 보기</span>
+            </a>
           </div>
         </div>
-      </div>
-      <!-- Desktop Monitor Stand -->
-      <div class="pc-monitor-stand" aria-hidden="true">
-        <div class="pc-stand-neck"></div>
-        <div class="pc-stand-base"></div>
+
+        <!-- 우측: 1분 맞춤 실행사 추천받기 3문항 카드 -->
+        <div class="lg:col-span-5">
+          <div class="bg-white text-slate-900 rounded-2xl p-5 sm:p-6 shadow-2xl border border-slate-100">
+            <div class="flex items-center justify-between mb-1">
+              <h2 class="text-lg font-extrabold text-slate-900">1분 맞춤 실행사 추천받기</h2>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-brand-50 text-brand-600">가입 없이 바로 확인</span>
+            </div>
+            <p class="text-xs text-slate-500 mb-4">3가지만 고르면 조건에 맞는 검증 실행사를 바로 추려드립니다.</p>
+
+            <!-- 질문 1 -->
+            <div class="mb-3.5">
+              <label class="block text-xs font-bold text-slate-700 mb-2">1. 어떤 홍보가 필요하신가요?</label>
+              <div class="flex flex-wrap gap-1.5" id="q1Group">
+                <button type="button" data-val="네이버 검색 상위노출" class="choice-btn selected px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 text-slate-600 hover:border-brand-400 transition">네이버 검색 상위노출</button>
+                <button type="button" data-val="블로그·체험단" class="choice-btn px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 text-slate-600 hover:border-brand-400 transition">블로그·체험단</button>
+                <button type="button" data-val="인스타·SNS" class="choice-btn px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 text-slate-600 hover:border-brand-400 transition">인스타·SNS</button>
+                <button type="button" data-val="네이버 쇼핑" class="choice-btn px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 text-slate-600 hover:border-brand-400 transition">네이버·쿠팡 쇼핑</button>
+                <button type="button" data-val="리뷰·평판 관리" class="choice-btn px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 text-slate-600 hover:border-brand-400 transition">리뷰·평판 관리</button>
+                <button type="button" data-val="성과형 광고 (CPA)" class="choice-btn px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 text-slate-600 hover:border-brand-400 transition">CPA 성과형</button>
+              </div>
+            </div>
+
+            <!-- 질문 2 -->
+            <div class="mb-3.5">
+              <label class="block text-xs font-bold text-slate-700 mb-2">2. 마케팅 목표는 무엇인가요?</label>
+              <div class="flex flex-wrap gap-1.5" id="q2Group">
+                <button type="button" data-val="매출 올리기" class="choice-btn selected px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 text-slate-600 hover:border-brand-400 transition">매출 올리기</button>
+                <button type="button" data-val="방문·문의 늘리기" class="choice-btn px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 text-slate-600 hover:border-brand-400 transition">방문·문의 늘리기</button>
+                <button type="button" data-val="브랜드 알리기" class="choice-btn px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 text-slate-600 hover:border-brand-400 transition">브랜드 알리기</button>
+              </div>
+            </div>
+
+            <!-- 질문 3 -->
+            <div class="mb-5">
+              <label class="block text-xs font-bold text-slate-700 mb-2">3. 예상 월 예산은 얼마인가요?</label>
+              <div class="flex flex-wrap gap-1.5" id="q3Group">
+                <button type="button" data-val="50만원 이하" class="choice-btn px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 text-slate-600 hover:border-brand-400 transition">50만원 이하</button>
+                <button type="button" data-val="50~150만원" class="choice-btn selected px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 text-slate-600 hover:border-brand-400 transition">50~150만원</button>
+                <button type="button" data-val="150~300만원" class="choice-btn px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 text-slate-600 hover:border-brand-400 transition">150~300만원</button>
+                <button type="button" data-val="300만원 이상" class="choice-btn px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 text-slate-600 hover:border-brand-400 transition">300만원 이상</button>
+              </div>
+            </div>
+
+            <button onclick="applyRecommendation()" class="w-full py-3.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold text-sm shadow-md transition flex items-center justify-center gap-1.5">
+              <span>내게 맞는 추천 실행사 보기</span>
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
+            </button>
+            <p class="text-[11px] text-center text-slate-400 mt-2.5">견적 조회는 100% 무료이며, 실행사와 직접 계약합니다.</p>
+          </div>
+        </div>
+
       </div>
     </div>
   </section>
 
-  <!-- =========================================================
-       MOBILE VIEW (SMARTPHONE FRAME)
-       ========================================================= -->
-  <section id="view-mobile" class="device-view" aria-label="모바일 시안 보기">
-    <div class="mobile-stage-wrap">
-      <div class="phone-frame">
-        <div class="phone-screen">
-          <!-- Phone Status Bar -->
-          <div class="phone-status-bar" aria-hidden="true">
-            <span>9:41</span>
-            <div class="phone-dynamic-island"></div>
-            <div class="phone-status-icons">
-              <i data-lucide="wifi" size="13"></i>
-              <i data-lucide="battery-full" size="14"></i>
+  <!-- 섹션 1: 마케팅 실행사 찾기 (7개 메인 카테고리, '전체' 제외) -->
+  <section id="categories" class="max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-6">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="w-1.5 h-6 rounded-full bg-brand-600"></span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">마케팅 실행사 찾기</h2>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-500 mt-1">어려운 업계 용어 대신, 지금 필요한 마케팅 분야를 바로 선택해 보세요.</p>
+      </div>
+      <button id="clearCatBtn" onclick="clearCategoryFilter()" class="hidden text-xs font-bold text-brand-600 hover:underline self-start sm:self-auto">
+        선택 필터 초기화 ✕
+      </button>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3" id="categoryGrid">
+      <!-- JS로 7개 카테고리 렌더링 -->
+    </div>
+  </section>
+
+  <!-- 중간 프로모션 배너 슬롯 -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 py-4">
+    <div class="rounded-2xl bg-gradient-to-r from-amber-50 via-orange-50 to-amber-100/80 border border-amber-200/80 p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 relative">
+      <span class="absolute top-2.5 right-3 text-[10px] font-bold px-1.5 py-0.5 rounded bg-white/80 text-slate-500 border border-slate-200">광고</span>
+      <div class="flex items-center gap-3.5">
+        <div class="w-11 h-11 rounded-xl bg-navy-900 text-white font-extrabold text-sm flex items-center justify-center shrink-0 shadow-sm">PB</div>
+        <div>
+          <div class="text-sm sm:text-base font-extrabold text-slate-900">첫 달 상위노출 컨설팅 무료 · PlanB 컴퍼니</div>
+          <div class="text-xs text-slate-600 mt-0.5">대표 인증 통과 실행사 · 12월 한정 소상공인 프로모션</div>
+        </div>
+      </div>
+      <button onclick="openModal('quoteModal', 'PlanB 컴퍼니 프로모션 문의')" class="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shrink-0 transition">
+        자세히 보기
+      </button>
+    </div>
+  </section>
+
+  <!-- 섹션 2: 대표 인증 프리미엄 실행사 -->
+  <section id="premium" class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+    <div class="flex items-end justify-between mb-6">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="text-lg">⭐</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">대표 인증 프리미엄 실행사</h2>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-500 mt-1">모두 5단계 대표 인증을 통과했으며, 상단 노출 상품 이용 업체에는 '광고' 표기를 명시합니다.</p>
+      </div>
+      <span id="activeFilterBadge" class="hidden text-xs font-bold px-3 py-1 rounded-full bg-brand-100 text-brand-700"></span>
+    </div>
+
+    <div id="premiumGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+      <!-- JS 렌더링 -->
+    </div>
+  </section>
+
+  <!-- 섹션 3: 이렇게 검증합니다 (5단계 검증 프로세스 + 심사위원단) -->
+  <section id="verification" class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+    <div class="bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-8 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+        <div>
+          <span class="inline-block text-xs font-bold text-brand-600 bg-brand-50 px-2.5 py-1 rounded-full mb-2">실모 안심 검증 시스템</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">이렇게 검증합니다</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1">5단계 심사를 모두 통과해야만 '대표 인증' 배지가 부여됩니다. (입점료와 무관하게 독립 심사)</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- 5단계 기준 -->
+        <div class="lg:col-span-7 space-y-3">
+          <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
+            <span class="w-6 h-6 rounded-full bg-navy-900 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+            <div>
+              <div class="text-sm font-bold text-slate-900">사업자 정보 및 업력 확인</div>
+              <div class="text-xs text-slate-500 mt-0.5">사업자등록증, 대표자 본인 확인, 실제 운영 기간 검증</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
+            <span class="w-6 h-6 rounded-full bg-navy-900 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+            <div>
+              <div class="text-sm font-bold text-slate-900">실제 집행 이력 증빙</div>
+              <div class="text-xs text-slate-500 mt-0.5">최근 6개월 이내 실제 마케팅 집행 내역 및 세금계산서 확인</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
+            <span class="w-6 h-6 rounded-full bg-navy-900 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+            <div>
+              <div class="text-sm font-bold text-slate-900">레퍼런스 고객사 직접 통화 검증</div>
+              <div class="text-xs text-slate-500 mt-0.5">기존 광고주에게 직접 연락해 만족도·소통 속도·피드백 품질 확인</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
+            <span class="w-6 h-6 rounded-full bg-navy-900 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">4</span>
+            <div>
+              <div class="text-sm font-bold text-slate-900">샘플 결과물 및 보고서 검수</div>
+              <div class="text-xs text-slate-500 mt-0.5">실제 납품 원고·리포트 품질과 성과 측정 기준 점검</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
+            <span class="w-6 h-6 rounded-full bg-navy-900 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">5</span>
+            <div>
+              <div class="text-sm font-bold text-slate-900">정책 위반·어뷰징·불법 재하청 배제</div>
+              <div class="text-xs text-slate-500 mt-0.5">후기 조작, 불법 매크로 사용, 단순 브로커 업체 즉시 탈락</div>
             </div>
           </div>
 
-          <!-- Phone App Header & Search -->
-          <div class="mobile-app-header">
-            <div class="mobile-header-top">
-              <button type="button" class="silmo-logo-btn" onclick="switchMobileTab('home'); resetFilters();">
-                <svg width="28" height="28" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                  <rect width="40" height="40" rx="11" style="fill: var(--royal-blue-deep);"></rect>
-                  <circle cx="15" cy="20" r="7" style="stroke: var(--on-primary); stroke-width: 2.8;"></circle>
-                  <circle cx="25" cy="20" r="7" style="stroke: var(--royal-blue-glow); stroke-width: 2.8;"></circle>
-                </svg>
-                <span class="silmo-logo-text">
-                  <span class="silmo-brand-name" style="font-size: 1.05rem;">실행사모아</span>
-                  <span class="silmo-brand-short">(실모)</span>
-                </span>
-              </button>
-              <button type="button" class="mobile-entry-pill" onclick="switchMobileTab('entry')">입점문의</button>
-            </div>
-
-            <div class="search-field-wrap">
-              <label for="mobile-search-input" class="field-label-above">실행사 · 분야 검색</label>
-              <div class="search-input-box">
-                <span class="search-input-icon" aria-hidden="true"><i data-lucide="search" size="15"></i></span>
-                <input type="text" id="mobile-search-input" class="mobile-search-input" placeholder="원하는 마케팅 분야나 업체명 검색" oninput="handleSearchInput(this.value)">
-                <button type="button" id="mobile-search-clear" class="search-clear-btn" aria-label="모바일 검색어 지우기" onclick="clearSearch()">
-                  <i data-lucide="x" size="14" aria-hidden="true"></i>
-                </button>
-              </div>
-            </div>
+          <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-100 text-xs text-rose-700 font-medium flex items-center gap-2">
+            <span>🚫</span>
+            <span><strong>최근 심사 현황 (예시):</strong> 이번 달 심사 신청 38곳 중 29곳 탈락 (어뷰징 의심 및 재하청 브로커 포함)</span>
           </div>
+        </div>
 
-          <!-- Phone Scrollable Body -->
-          <div id="mobile-scroll-body" class="phone-scroll-body">
-
-            <!-- Mobile Tab 1: HOME -->
-            <div id="mobile-tab-home" class="mobile-tab-panel is-active">
-              <div class="mobile-content-pad">
-                <!-- Left-Aligned Hero Banner + Bottom 3-Col Box -->
-                <div class="mobile-hero-wrapper">
-                  <div class="mobile-hero-banner">
-                    <div class="mobile-hero-text">
-                      <span class="mobile-hero-tag">수수료 0원 직거래 플랫폼</span>
-                      <h2 class="mobile-hero-title">거품 뺀 직거래 실행사,<br>10초 만에 매칭 끝!</h2>
-                      <p class="mobile-hero-sub">검증된 실행사와 원가로 바로 연결</p>
-                    </div>
-                    <svg width="70" height="70" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="flex-shrink: 0;">
-                      <circle cx="40" cy="40" r="36" style="fill: var(--hero-glass); stroke: var(--hero-glass-border);"></circle>
-                      <rect x="22" y="42" width="9" height="16" rx="3" style="fill: var(--hero-pill-bg);"></rect>
-                      <rect x="35" y="32" width="9" height="26" rx="3" style="fill: var(--hero-pill-bg);"></rect>
-                      <rect x="48" y="22" width="9" height="36" rx="3" style="fill: var(--on-primary);"></rect>
-                    </svg>
-                  </div>
-                  <div class="mobile-hero-3col">
-                    <button type="button" class="mobile-3col-item" onclick="switchMobileTab('category')">
-                      <span class="mobile-3col-icon"><i data-lucide="layout-grid" size="16" aria-hidden="true"></i></span>
-                      <span>분야별 검색</span>
-                    </button>
-                    <button type="button" class="mobile-3col-item" onclick="openInfoModal('commission')">
-                      <span class="mobile-3col-icon"><i data-lucide="badge-percent" size="16" aria-hidden="true"></i></span>
-                      <span>수수료 0원 직거래</span>
-                    </button>
-                    <button type="button" class="mobile-3col-item" onclick="openInfoModal('guarantee')">
-                      <span class="mobile-3col-icon"><i data-lucide="shield-check" size="16" aria-hidden="true"></i></span>
-                      <span>실모 안심 보증</span>
-                    </button>
-                  </div>
-                </div>
-
-                <!-- Circular Category Icons -->
+        <!-- 심사위원단 -->
+        <div class="lg:col-span-5 flex flex-col justify-between bg-slate-50 rounded-2xl p-5 border border-slate-200/70">
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900 mb-4">심사하는 현직 대표님들</h3>
+            <div class="space-y-3.5">
+              <div class="flex items-center gap-3.5 bg-white p-3.5 rounded-xl border border-slate-100 shadow-sm">
+                <div class="w-11 h-11 rounded-full bg-brand-600 text-white font-extrabold flex items-center justify-center shrink-0">김</div>
                 <div>
-                  <div class="mobile-section-head" style="margin-bottom: var(--space-sm);">
-                    <h3>마케팅 실행사 찾기</h3>
-                    <button type="button" id="mobile-reset-cat-btn" class="mobile-reset-link" style="display: none;" onclick="selectCategory('all')">전체 보기</button>
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-sm font-bold text-slate-900">김OO 대표</span>
+                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-brand-50 text-brand-600">심사위원</span>
                   </div>
-                  <div id="mobile-circle-cats" class="mobile-circle-cats"></div>
+                  <div class="text-xs text-slate-500 mt-0.5">바이럴·블로그 대행 8년 · 누적 광고주 120곳+</div>
                 </div>
-
-                <!-- 2-Column Recommended Agencies Grid -->
+              </div>
+              <div class="flex items-center gap-3.5 bg-white p-3.5 rounded-xl border border-slate-100 shadow-sm">
+                <div class="w-11 h-11 rounded-full bg-emerald-600 text-white font-extrabold flex items-center justify-center shrink-0">박</div>
                 <div>
-                  <div class="mobile-section-head" style="margin-bottom: var(--space-sm);">
-                    <h3>추천 실행사 <span id="mobile-result-count" style="color: var(--primary); font-size: 0.85rem;"></span></h3>
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-sm font-bold text-slate-900">박OO 대표</span>
+                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700">심사위원</span>
                   </div>
-                  <div id="mobile-agency-grid" class="mobile-agency-grid"></div>
+                  <div class="text-xs text-slate-500 mt-0.5">퍼포먼스·쇼핑몰 광고 대행 6년 · 커머스 전문</div>
                 </div>
               </div>
-            </div>
-
-            <!-- Mobile Tab 2: CATEGORY EXPLORER -->
-            <div id="mobile-tab-category" class="mobile-tab-panel">
-              <div class="mobile-content-pad">
-                <div class="mobile-section-head">
-                  <h3>7대 마케팅 카테고리</h3>
-                  <button type="button" class="mobile-reset-link" onclick="selectCategory('all'); switchMobileTab('home');">전체 보기</button>
-                </div>
-                <div id="mobile-category-directory" style="display: grid; gap: var(--space-sm);"></div>
-              </div>
-            </div>
-
-            <!-- Mobile Tab 3: ENTRY INQUIRY (입점문의) -->
-            <div id="mobile-tab-entry" class="mobile-tab-panel">
-              <div class="mobile-content-pad">
-                <div class="mobile-panel-card">
-                  <h3 style="margin: 0; font-family: var(--font-headline); font-size: 1.08rem;">실행사 입점문의</h3>
-                  <p style="margin: 0; font-size: 0.82rem; color: var(--on-surface-variant);">영업비 0원! 검증된 실행사라면 지금 바로 입점 심사를 신청해 주세요.</p>
-                  <form class="form-grid" onsubmit="submitEntryForm(event, 'mobile')">
-                    <div class="form-group">
-                      <label for="m-entry-company" class="form-label">업체명</label>
-                      <input type="text" id="m-entry-company" class="form-control" placeholder="예: 온앤어스 마케팅" required>
-                    </div>
-                    <div class="form-group">
-                      <label for="m-entry-category" class="form-label">주력 카테고리</label>
-                      <select id="m-entry-category" class="form-control" required>
-                        <option value="블로그">블로그</option>
-                        <option value="리뷰">리뷰</option>
-                        <option value="N사 상위노출">N사 상위노출</option>
-                        <option value="인스타•SNS">인스타•SNS</option>
-                        <option value="N쇼핑">N쇼핑</option>
-                        <option value="C쇼핑">C쇼핑</option>
-                        <option value="CPA">CPA</option>
-                      </select>
-                    </div>
-                    <div class="form-group">
-                      <label for="m-entry-contact" class="form-label">담당자 연락처 / 이메일</label>
-                      <input type="text" id="m-entry-contact" class="form-control" placeholder="010-0000-0000" required>
-                    </div>
-                    <div class="form-group">
-                      <label for="m-entry-note" class="form-label">주요 포트폴리오 및 강점</label>
-                      <textarea id="m-entry-note" class="form-control form-textarea" placeholder="보유 레퍼런스 및 진행 단가 강점을 간단히 적어주세요." required></textarea>
-                    </div>
-                    <div id="m-entry-error" class="form-error-msg"></div>
-                    <button type="submit" class="btn-entry-cta" style="width: 100%; justify-content: center;">입점 심사 신청하기</button>
-                  </form>
-                </div>
-              </div>
-            </div>
-
-            <!-- Mobile Tab 4: NEARBY (내 주변) -->
-            <div id="mobile-tab-nearby" class="mobile-tab-panel">
-              <div class="mobile-content-pad">
-                <div class="mobile-section-head">
-                  <h3>내 주변 검증 실행사</h3>
-                </div>
-                <div id="mobile-region-pills" class="region-pill-row"></div>
-                <div id="mobile-nearby-list" style="display: grid; gap: var(--space-sm);"></div>
-              </div>
-            </div>
-
-            <!-- Mobile Tab 5: MY (마이) -->
-            <div id="mobile-tab-my" class="mobile-tab-panel">
-              <div class="mobile-content-pad">
-                <div class="mobile-panel-card">
-                  <div style="display: flex; align-items: center; justify-content: space-between;">
-                    <h3 style="margin: 0; font-family: var(--font-headline); font-size: 1.05rem;">찜한 실행사</h3>
-                    <span id="mobile-my-saved-count" class="agency-tag">0건</span>
+              <div class="flex items-center gap-3.5 bg-white p-3.5 rounded-xl border border-slate-100 shadow-sm">
+                <div class="w-11 h-11 rounded-full bg-violet-600 text-white font-extrabold flex items-center justify-center shrink-0">이</div>
+                <div>
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-sm font-bold text-slate-900">이OO 대표</span>
+                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-violet-50 text-violet-700">심사위원</span>
                   </div>
-                  <div id="mobile-my-saved-list" style="display: grid; gap: var(--space-xs);"></div>
+                  <div class="text-xs text-slate-500 mt-0.5">SNS·릴스 콘텐츠 대행 7년 · 소상공인 브랜딩 전문</div>
                 </div>
-
-                <div class="mobile-panel-card">
-                  <div style="display: flex; align-items: center; justify-content: space-between;">
-                    <h3 style="margin: 0; font-family: var(--font-headline); font-size: 1.05rem;">나의 견적 · 입점 문의 내역</h3>
-                    <span id="mobile-my-inquiry-count" class="agency-tag">0건</span>
-                  </div>
-                  <div id="mobile-my-inquiry-list" style="display: grid; gap: var(--space-xs);"></div>
-                </div>
-
-                <button type="button" id="mobile-reset-state-btn" class="btn-secondary-pill" onclick="handleResetState(this)">저장 데이터 초기화</button>
               </div>
             </div>
-
           </div>
-
-          <!-- Phone Bottom 5-Tab Bar -->
-          <nav class="phone-bottom-tabbar" aria-label="모바일 하단 메뉴">
-            <button type="button" id="tab-btn-home" class="phone-tab-btn is-active" onclick="switchMobileTab('home')">
-              <i data-lucide="home" size="18" aria-hidden="true"></i>
-              <span>홈</span>
-            </button>
-            <button type="button" id="tab-btn-category" class="phone-tab-btn" onclick="switchMobileTab('category')">
-              <i data-lucide="layout-grid" size="18" aria-hidden="true"></i>
-              <span>카테고리</span>
-            </button>
-            <button type="button" id="tab-btn-entry" class="phone-tab-btn" onclick="switchMobileTab('entry')">
-              <i data-lucide="plus-circle" size="18" aria-hidden="true"></i>
-              <span>입점문의</span>
-            </button>
-            <button type="button" id="tab-btn-nearby" class="phone-tab-btn" onclick="switchMobileTab('nearby')">
-              <i data-lucide="map-pin" size="18" aria-hidden="true"></i>
-              <span>내 주변</span>
-            </button>
-            <button type="button" id="tab-btn-my" class="phone-tab-btn" onclick="switchMobileTab('my')">
-              <i data-lucide="user" size="18" aria-hidden="true"></i>
-              <span>마이</span>
-            </button>
-          </nav>
-          <div class="phone-home-indicator" aria-hidden="true"></div>
+          <p class="text-[11px] text-slate-400 mt-5 pt-3 border-t border-slate-200">
+            ※ 심사위원 대표는 플랫폼 내 광고 노출·입점료와 무관하게 독립적인 기준으로만 심사합니다.
+          </p>
         </div>
       </div>
     </div>
   </section>
 
-</main>
-
-<!-- =========================================================
-     MODAL: AGENCY DETAIL & DIRECT QUOTE
-     ========================================================= -->
-<div id="agency-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="agency-modal-title">
-  <div class="modal-dialog">
-    <div class="modal-head">
+  <!-- 섹션 4: 인증 실행사 전체 목록 -->
+  <section id="directory" class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
       <div>
-        <span id="agency-modal-badge" class="agency-tag" style="margin-bottom: 4px; display: inline-block;">BEST 추천</span>
-        <h3 id="agency-modal-title">실행사 상세 정보</h3>
+        <div class="flex items-center gap-2">
+          <span class="w-1.5 h-6 rounded-full bg-navy-900"></span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">인증 실행사 전체</h2>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-500 mt-1">광고 여부와 무관하게 인증 통과 일자 최신순으로 투명하게 노출됩니다.</p>
       </div>
-      <button type="button" class="modal-close-btn" aria-label="창 닫기" onclick="closeModal('agency-modal')">
-        <i data-lucide="x" size="18" aria-hidden="true"></i>
-      </button>
-    </div>
-
-    <p id="agency-modal-desc" style="margin: 0; color: var(--on-surface-variant); font-size: 0.92rem;"></p>
-
-    <div class="modal-metrics-row">
-      <div class="modal-metric-tile">
-        <span id="agency-modal-price" class="modal-metric-val"></span>
-        <span class="modal-metric-lbl">시작 단가</span>
-      </div>
-      <div class="modal-metric-tile">
-        <span id="agency-modal-retention" class="modal-metric-val"></span>
-        <span class="modal-metric-lbl">광고주 재계약률</span>
-      </div>
-      <div class="modal-metric-tile">
-        <span id="agency-modal-response" class="modal-metric-val"></span>
-        <span class="modal-metric-lbl">평균 응답 속도</span>
-      </div>
-    </div>
-
-    <div id="agency-modal-meta" style="background-color: var(--surface-container-low); padding: var(--space-sm) var(--space-md); border-radius: var(--rounded-sm); font-size: 0.85rem; color: var(--ink-navy);"></div>
-
-    <form class="form-grid" onsubmit="submitQuoteForm(event)">
-      <input type="hidden" id="quote-agency-id">
-      <div class="form-group">
-        <label for="quote-brand-name" class="form-label">광고주 브랜드 / 담당자명</label>
-        <input type="text" id="quote-brand-name" class="form-control" placeholder="예: 애드필드 김담당" required>
-      </div>
-      <div class="form-group">
-        <label for="quote-budget" class="form-label">희망 월 예산 범위</label>
-        <select id="quote-budget" class="form-control">
-          <option value="50만원 미만">50만원 미만 (소규모 테스트)</option>
-          <option value="50만원 ~ 150만원">50만원 ~ 150만원</option>
-          <option value="150만원 ~ 300만원">150만원 ~ 300만원</option>
-          <option value="300만원 이상">300만원 이상 (전담팀 매칭)</option>
+      <div class="flex items-center gap-2">
+        <select id="sortSelect" onchange="renderAll()" class="text-xs font-semibold bg-white border border-slate-200 rounded-lg px-3 py-2 text-slate-700 focus:outline-none focus:border-brand-500">
+          <option value="latest">최근 인증순</option>
+          <option value="jobs">누적 작업 많은순</option>
+          <option value="retention">재계약률 높은순</option>
         </select>
       </div>
-      <div class="form-group">
-        <label for="quote-note" class="form-label">요청 사항 (수수료 0원 직거래 견적)</label>
-        <textarea id="quote-note" class="form-control form-textarea" placeholder="진행 희망 기간, 타겟 키워드 또는 상품 URL 등을 입력해 주세요." required></textarea>
-      </div>
-      <div id="quote-form-error" class="form-error-msg"></div>
-      <div style="display: flex; gap: var(--space-sm); justify-content: flex-end; flex-wrap: wrap;">
-        <button type="button" id="agency-modal-bookmark-btn" class="btn-secondary-pill" onclick="toggleBookmarkFromModal()">찜하기</button>
-        <button type="submit" class="btn-primary-pill">10초 직거래 견적 요청</button>
-      </div>
-    </form>
-  </div>
-</div>
-
-<!-- =========================================================
-     MODAL: ENTRY INQUIRY (입점문의)
-     ========================================================= -->
-<div id="entry-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="entry-modal-title">
-  <div class="modal-dialog">
-    <div class="modal-head">
-      <div>
-        <span class="agency-tag" style="margin-bottom: 4px; display: inline-block;">영업비 0원 파트너 모집</span>
-        <h3 id="entry-modal-title">실행사모아 (실모) 입점문의</h3>
-      </div>
-      <button type="button" class="modal-close-btn" aria-label="창 닫기" onclick="closeModal('entry-modal')">
-        <i data-lucide="x" size="18" aria-hidden="true"></i>
-      </button>
     </div>
 
-    <form class="form-grid" onsubmit="submitEntryForm(event, 'pc')">
-      <div class="form-group">
-        <label for="pc-entry-company" class="form-label">실행사 / 업체명</label>
-        <input type="text" id="pc-entry-company" class="form-control" placeholder="예: 온앤어스 마케팅" required>
-      </div>
-      <div class="form-group">
-        <label for="pc-entry-category" class="form-label">주력 마케팅 카테고리</label>
-        <select id="pc-entry-category" class="form-control" required>
-          <option value="블로그">블로그</option>
-          <option value="리뷰">리뷰</option>
-          <option value="N사 상위노출">N사 상위노출</option>
-          <option value="인스타•SNS">인스타•SNS</option>
-          <option value="N쇼핑">N쇼핑</option>
-          <option value="C쇼핑">C쇼핑</option>
-          <option value="CPA">CPA</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label for="pc-entry-contact" class="form-label">담당자 연락처 또는 이메일</label>
-        <input type="text" id="pc-entry-contact" class="form-control" placeholder="010-0000-0000 / partner@example.com" required>
-      </div>
-      <div class="form-group">
-        <label for="pc-entry-note" class="form-label">보유 강점 및 대표 단가</label>
-        <textarea id="pc-entry-note" class="form-control form-textarea" placeholder="직접 보유한 매체/인프라 및 대표 레퍼런스를 입력해 주세요." required></textarea>
-      </div>
-      <div id="pc-entry-error" class="form-error-msg"></div>
-      <div style="display: flex; justify-content: flex-end; gap: var(--space-sm);">
-        <button type="button" class="btn-secondary-pill" onclick="closeModal('entry-modal')">닫기</button>
-        <button type="submit" class="btn-entry-cta">입점 심사 신청하기</button>
-      </div>
-    </form>
-  </div>
-</div>
-
-<!-- =========================================================
-     MODAL: INFO / SAVED / INQUIRIES
-     ========================================================= -->
-<div id="info-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="info-modal-title">
-  <div class="modal-dialog">
-    <div class="modal-head">
-      <h3 id="info-modal-title">안내</h3>
-      <button type="button" class="modal-close-btn" aria-label="창 닫기" onclick="closeModal('info-modal')">
-        <i data-lucide="x" size="18" aria-hidden="true"></i>
-      </button>
+    <div id="directoryList" class="space-y-3">
+      <!-- JS 렌더링 -->
     </div>
-    <div id="info-modal-body" style="display: grid; gap: var(--space-sm); font-size: 0.92rem; color: var(--on-surface);"></div>
-    <div style="display: flex; justify-content: flex-end;">
-      <button type="button" class="btn-primary-pill" onclick="closeModal('info-modal')">확인</button>
+    <div id="emptyState" class="hidden text-center py-12 bg-white rounded-2xl border border-slate-200">
+      <p class="text-sm font-bold text-slate-700">조건에 맞는 실행사가 없습니다.</p>
+      <button onclick="resetAllFilters()" class="mt-3 px-4 py-2 text-xs font-bold bg-brand-600 text-white rounded-lg">전체 실행사 다시 보기</button>
+    </div>
+  </section>
+
+  <!-- 섹션 5: 대행사·실행사 대표님 전용 입점/하청 배너 -->
+  <section id="agency-cta" class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+    <div class="rounded-3xl bg-navy-900 text-white p-6 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative overflow-hidden">
+      <div class="absolute right-0 top-0 w-72 h-72 bg-brand-600/20 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="relative z-10">
+        <span class="inline-block text-xs font-bold text-amber-400 mb-2">대행사 · 실행사 대표님 전용</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold">실행사 대표님이신가요? 수수료 0원, 진성 광고주를 만나보세요!</h2>
+        <p class="text-xs sm:text-sm text-slate-300 mt-2">
+          하청 가능한 인증 실행사 비교부터 신규 실행사 입점 심사 신청까지 한 번에 진행할 수 있습니다.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3 relative z-10 shrink-0">
+        <button onclick="openModal('partnerModal')" class="px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold text-sm transition">
+          실행사 입점 신청
+        </button>
+        <button onclick="openModal('quoteModal', '대행사 하청 제휴 문의')" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm border border-white/20 transition">
+          하청 가능 실행사 보기
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 푸터 -->
+  <footer class="bg-slate-900 text-slate-400 border-t border-slate-800 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 text-xs leading-relaxed space-y-3">
+      <div class="flex items-center gap-2 text-white font-extrabold text-base">
+        <span>실행사모아</span>
+        <span class="text-[11px] font-semibold px-1.5 py-0.5 rounded bg-slate-800 text-slate-300">실모</span>
+      </div>
+      <p>
+        실행사모아는 검증된 마케팅 실행사를 소개하는 광고 게재형 정보 플랫폼이며, 계약·결제·서비스 제공의 당사자가 아닙니다.
+        업체 정보는 각 업체가 제공한 자료와 심사 시점의 확인 내용을 바탕으로 하며 실제와 다를 수 있습니다.
+      </p>
+      <p class="text-slate-300">
+        • '광고' 표시가 있는 업체는 유료 상단 노출 상품을 이용 중이며, <strong>대표 인증 심사는 노출 상품 및 입점료와 별도로 독립 진행</strong>됩니다.
+      </p>
+      <p class="text-slate-500 pt-2 border-t border-slate-800">
+        ※ 본 페이지는 시안용 프로토타입이며, 표시된 업체명·수치·심사위원 정보는 모두 예시 데이터입니다. © 2026 실행사모아. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- 모바일 하단 고정 탭바 ('내 주변' 제거, '견적 문의' 배치) -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-slate-200 px-2 py-1.5 grid grid-cols-5 text-[10px] font-semibold text-slate-500">
+    <a href="#" onclick="resetAllFilters()" class="flex flex-col items-center py-1 text-brand-600">
+      <svg class="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0h6" /></svg>
+      <span>홈</span>
+    </a>
+    <a href="#categories" class="flex flex-col items-center py-1 hover:text-brand-600">
+      <svg class="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
+      <span>카테고리</span>
+    </a>
+    <button onclick="openModal('quoteModal', '빠른 무료 견적 요청')" class="flex flex-col items-center py-1 text-slate-900 font-bold">
+      <div class="w-8 h-8 -mt-4 mb-0.5 rounded-full bg-brand-600 text-white flex items-center justify-center shadow-md">
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" /></svg>
+      </div>
+      <span>견적 문의</span>
+    </button>
+    <a href="#verification" class="flex flex-col items-center py-1 hover:text-brand-600">
+      <svg class="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
+      <span>안심 검증</span>
+    </a>
+    <button onclick="openModal('partnerModal')" class="flex flex-col items-center py-1 hover:text-brand-600">
+      <svg class="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" /></svg>
+      <span>입점안내</span>
+    </button>
+  </nav>
+
+  <!-- 모달 1: 견적 문의 / 카톡 상담 -->
+  <div id="quoteModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl relative">
+      <button onclick="closeModal('quoteModal')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 text-lg font-bold">✕</button>
+      <span class="text-xs font-bold text-brand-600 bg-brand-50 px-2.5 py-1 rounded-full">수수료 0원 직거래 문의</span>
+      <h3 id="quoteModalTitle" class="text-lg font-extrabold text-slate-900 mt-2">견적 문의</h3>
+      <p class="text-xs text-slate-500 mt-1 mb-4">연락처를 남겨주시면 해당 실행사 담당자가 평균 30분 내로 직접 연락드립니다.</p>
+      <form onsubmit="handleFormSubmit(event, 'quoteModal', '견적 문의가 정상 접수되었습니다! 담당자가 곧 연락드립니다.')" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">업체명 / 성함</label>
+          <input type="text" required placeholder="예: 홍길동 대표" class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:border-brand-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">연락처</label>
+          <input type="tel" required placeholder="010-0000-0000" class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:border-brand-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">문의 내용 (업종, 희망 예산 등)</label>
+          <textarea rows="3" required placeholder="예: 강남 음식점 블로그 체험단 및 플레이스 상위노출 견적 요청합니다." class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:border-brand-500"></textarea>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm transition">무료 견적 요청하기</button>
+      </form>
     </div>
   </div>
-</div>
 
-<div id="toast-banner" class="toast-banner" role="status" aria-live="polite"></div>
+  <!-- 모달 2: 실행사 입점 신청 -->
+  <div id="partnerModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl relative">
+      <button onclick="closeModal('partnerModal')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 text-lg font-bold">✕</button>
+      <span class="text-xs font-bold text-amber-700 bg-amber-100 px-2.5 py-1 rounded-full">5단계 대표 인증 심사</span>
+      <h3 class="text-lg font-extrabold text-slate-900 mt-2">실행사 입점 문의</h3>
+      <p class="text-xs text-slate-500 mt-1 mb-4">실제 집행 역량을 보유한 실행사만 심사를 거쳐 입점할 수 있습니다.</p>
+      <form onsubmit="handleFormSubmit(event, 'partnerModal', '입점 심사 신청이 접수되었습니다. 영업일 기준 2일 내 안내드립니다.')" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">실행사명 (사업자명)</label>
+          <input type="text" required placeholder="예: (주)실모마케팅" class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:border-brand-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">주력 실행 분야</label>
+          <select class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:border-brand-500">
+            <option>블로그·체험단</option>
+            <option>리뷰·평판 관리</option>
+            <option>네이버 검색 상위노출</option>
+            <option>인스타·SNS</option>
+            <option>네이버 쇼핑</option>
+            <option>쿠팡 쇼핑</option>
+            <option>성과형 광고 (CPA)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">담당자 연락처</label>
+          <input type="tel" required placeholder="010-0000-0000" class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:border-brand-500" />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold text-sm transition">입점 심사 신청하기</button>
+      </form>
+    </div>
+  </div>
 
-<api-shim></api-shim>
-<script src="js/app.js"></script>
+  <!-- 토스트 알림 -->
+  <div id="toast" class="fixed bottom-24 md:bottom-8 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-900 text-white text-xs sm:text-sm font-semibold px-5 py-3 rounded-full shadow-xl border border-slate-700">
+  </div>
+
+  <script>
+    // 7개 메인 카테고리 ('전체' 제외)
+    const CATEGORIES = [
+      { id: '블로그·체험단', short: '블로그·체험단', desc: '체험단 · 브랜드 블로그', bg: 'bg-blue-50', border: 'border-blue-100', iconBg: 'bg-blue-500', emoji: '✍️' },
+      { id: '리뷰·평판 관리', short: '리뷰·평판 관리', desc: '영수증 · 별점 관리', bg: 'bg-amber-50', border: 'border-amber-100', iconBg: 'bg-amber-500', emoji: '⭐' },
+      { id: '네이버 검색 상위노출', short: '네이버 검색 상위노출', desc: '플레이스 · 키워드', bg: 'bg-emerald-50', border: 'border-emerald-100', iconBg: 'bg-emerald-500', emoji: '📈' },
+      { id: '인스타·SNS', short: '인스타·SNS', desc: '릴스 · 계정 육성', bg: 'bg-pink-50', border: 'border-pink-100', iconBg: 'bg-pink-500', emoji: '📱' },
+      { id: '네이버 쇼핑', short: '네이버 쇼핑', desc: '스마트스토어 유입', bg: 'bg-green-50', border: 'border-green-100', iconBg: 'bg-green-600', emoji: '🛍️' },
+      { id: '쿠팡 쇼핑', short: '쿠팡 쇼핑', desc: '쿠팡 랭킹 · 체험단', bg: 'bg-orange-50', border: 'border-orange-100', iconBg: 'bg-orange-500', emoji: '🛒' },
+      { id: '성과형 광고 (CPA)', short: '성과형 광고 (CPA)', desc: 'DB 수집 · 전환 과금', bg: 'bg-indigo-50', border: 'border-indigo-100', iconBg: 'bg-indigo-600', emoji: '🎯' },
+    ];
+
+    // 예시 실행사 데이터
+    const AGENCIES = [
+      {
+        id: 1, name: '온앤어스 마케팅', code: 'ON', color: 'bg-blue-600',
+        premium: true, verifiedDate: '2026.11',
+        categories: ['블로그·체험단', '리뷰·평판 관리', '네이버 검색 상위노출'],
+        summary: '블로그 · 후기 · 상위노출 최적화 전문',
+        reviewerComment: '"집행 내역과 고객사 확인이 깔끔했고, 결과 보고서 품질이 매우 우수한 업체입니다."',
+        reviewer: '김OO 심사위원',
+        jobs: 1240, response: '30분', retention: 82, price: '월 50만원~', tags: ['#블로그', '#체험단', '#상위노출']
+      },
+      {
+        id: 2, name: 'PlanB 컴퍼니', code: 'PB', color: 'bg-slate-900',
+        premium: true, verifiedDate: '2026.10',
+        categories: ['인스타·SNS', '블로그·체험단'],
+        summary: '인스타 릴스 · SNS 바이럴 통합 대행',
+        reviewerComment: '"릴스 기획·촬영과 계정 운영을 직접 수행하며, 소상공인 성공 사례가 많습니다."',
+        reviewer: '이OO 심사위원',
+        jobs: 860, response: '1시간', retention: 76, price: '건당 3만원~', tags: ['#인스타', '#릴스', '#SNS바이럴']
+      },
+      {
+        id: 3, name: '브릿지마케팅', code: 'BR', color: 'bg-emerald-600',
+        premium: true, verifiedDate: '2026.09',
+        categories: ['네이버 검색 상위노출', '리뷰·평판 관리'],
+        summary: '네이버 플레이스 · 키워드 상위노출 전문',
+        reviewerComment: '"키워드 상위 유지 기간이 안정적이고, 사후 관리 응대 속도가 매우 빠릅니다."',
+        reviewer: '김OO 심사위원',
+        jobs: 2010, response: '20분', retention: 88, price: '월 40만원~', tags: ['#플레이스', '#상위노출', '#키워드']
+      },
+      {
+        id: 4, name: 'C-FACTORY', code: 'CF', color: 'bg-zinc-900',
+        premium: true, verifiedDate: '2026.11',
+        categories: ['네이버 쇼핑', '쿠팡 쇼핑', '인스타·SNS'],
+        summary: '스마트스토어 · 쿠팡 커머스 마케팅 전문',
+        reviewerComment: '"쿠팡·스마트스토어 운영 경험이 풍부하고 물량별 단가 협의가 유연합니다."',
+        reviewer: '박OO 심사위원',
+        jobs: 540, response: '2시간', retention: 71, price: '견적 문의', tags: ['#N쇼핑', '#C쇼핑', '#커머스']
+      },
+      {
+        id: 5, name: '모즈 컴퍼니', code: 'MZ', color: 'bg-pink-600',
+        premium: false, verifiedDate: '2026.12',
+        categories: ['인스타·SNS'],
+        summary: '소상공인 릴스 제작 전문, 촬영 포함 올인원 패키지',
+        reviewerComment: '"자체 촬영팀을 보유해 퀄리티 대비 단가가 합리적입니다."',
+        reviewer: '이OO 심사위원',
+        jobs: 420, response: '40분', retention: 79, price: '월 35만원~', tags: ['#인스타', '#릴스제작']
+      },
+      {
+        id: 6, name: '리뷰온', code: 'RV', color: 'bg-amber-500',
+        premium: false, verifiedDate: '2026.12',
+        categories: ['리뷰·평판 관리', '블로그·체험단'],
+        summary: '실결제 영수증 리뷰 및 브랜드 평판 가이드라인 준수 업체',
+        reviewerComment: '"어뷰징 없이 실사용자 기반 프로세스로 안전하게 진행합니다."',
+        reviewer: '김OO 심사위원',
+        jobs: 980, response: '25분', retention: 85, price: '건당 1.5만원~', tags: ['#리뷰관리', '#체험단']
+      },
+      {
+        id: 7, name: '애드포인트', code: 'AD', color: 'bg-indigo-600',
+        premium: false, verifiedDate: '2026.11',
+        categories: ['성과형 광고 (CPA)', '네이버 쇼핑', '쿠팡 쇼핑'],
+        summary: '대행사 하청 가능 · 타겟 DB 수집 및 CPA 물량 소화력 우수',
+        reviewerComment: '"전환 단가 리포팅이 투명하고 대량 트래픽 대응이 가능합니다."',
+        reviewer: '박OO 심사위원',
+        jobs: 1520, response: '1시간', retention: 80, price: '견적 문의', tags: ['#CPA', '#DB수집', '#하청가능']
+      }
+    ];
+
+    let selectedCategory = null;
+    let searchQuery = '';
+
+    // 티커 롤링
+    const TICKER_MESSAGES = [
+      '[블로그·체험단] 홍대 맛집 브랜드 체험단 20팀 매칭 완료 (3분 전)',
+      '[네이버 검색 상위노출] 강남 피부과 플레이스 최적화 상담 완료 (7분 전)',
+      '[쿠팡 쇼핑] 생활용품 신제품 런칭 마케팅 직거래 매칭 (12분 전)',
+      '[성과형 광고 (CPA)] 보험·렌탈 DB 수집 전문 실행사 연결 완료 (18분 전)'
+    ];
+    let tickerIdx = 0;
+    setInterval(() => {
+      tickerIdx = (tickerIdx + 1) % TICKER_MESSAGES.length;
+      const el = document.getElementById('liveTickerText');
+      if (el) el.textContent = TICKER_MESSAGES[tickerIdx];
+    }, 4000);
+
+    // 3문항 선택 인터랙션
+    ['q1Group', 'q2Group', 'q3Group'].forEach(groupId => {
+      const group = document.getElementById(groupId);
+      group.addEventListener('click', (e) => {
+        const btn = e.target.closest('.choice-btn');
+        if (!btn) return;
+        group.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+      });
+    });
+
+    function applyRecommendation() {
+      const q1 = document.querySelector('#q1Group .choice-btn.selected')?.dataset.val;
+      const q2 = document.querySelector('#q2Group .choice-btn.selected')?.dataset.val;
+      const q3 = document.querySelector('#q3Group .choice-btn.selected')?.dataset.val;
+      selectedCategory = q1 || null;
+      renderAll();
+      showToast(`[${q1} · ${q2} · ${q3}] 맞춤 검증 실행사를 추렸습니다.`);
+      document.getElementById('premium').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function selectCategory(catId) {
+      selectedCategory = (selectedCategory === catId) ? null : catId;
+      renderAll();
+    }
+
+    function clearCategoryFilter() {
+      selectedCategory = null;
+      renderAll();
+    }
+
+    function resetAllFilters() {
+      selectedCategory = null;
+      searchQuery = '';
+      document.getElementById('pcSearchInput').value = '';
+      document.getElementById('mobileSearchInput').value = '';
+      renderAll();
+    }
+
+    function renderCategories() {
+      const grid = document.getElementById('categoryGrid');
+      grid.innerHTML = CATEGORIES.map(cat => {
+        const isActive = selectedCategory === cat.id;
+        return `
+          <button onclick="selectCategory('${cat.id}')"
+            class="cat-card ${cat.bg} ${cat.border} ${isActive ? 'active' : ''} border rounded-2xl p-4 text-left flex flex-col items-center justify-center text-center cursor-pointer">
+            <div class="w-11 h-11 rounded-2xl bg-white shadow-sm flex items-center justify-center text-xl mb-2.5">${cat.emoji}</div>
+            <div class="text-xs sm:text-sm font-extrabold text-slate-900 leading-tight">${cat.short}</div>
+            <div class="text-[11px] text-slate-500 mt-1 hidden sm:block">${cat.desc}</div>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('clearCatBtn').classList.toggle('hidden', !selectedCategory);
+      const badge = document.getElementById('activeFilterBadge');
+      if (selectedCategory) {
+        badge.textContent = `선택 분야: ${selectedCategory}`;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    function getFilteredAgencies() {
+      const sortBy = document.getElementById('sortSelect').value;
+      let list = AGENCIES.filter(a => {
+        const matchCat = !selectedCategory || a.categories.includes(selectedCategory);
+        const q = searchQuery.trim().toLowerCase();
+        const matchSearch = !q ||
+          a.name.toLowerCase().includes(q) ||
+          a.summary.toLowerCase().includes(q) ||
+          a.categories.some(c => c.toLowerCase().includes(q)) ||
+          a.tags.some(t => t.toLowerCase().includes(q));
+        return matchCat && matchSearch;
+      });
+      if (sortBy === 'jobs') list.sort((a, b) => b.jobs - a.jobs);
+      else if (sortBy === 'retention') list.sort((a, b) => b.retention - a.retention);
+      else list.sort((a, b) => b.verifiedDate.localeCompare(a.verifiedDate));
+      return list;
+    }
+
+    function renderAll() {
+      renderCategories();
+      const filtered = getFilteredAgencies();
+      const premiumList = filtered.filter(a => a.premium);
+
+      // 프리미엄 카드 렌더링
+      const pGrid = document.getElementById('premiumGrid');
+      if (premiumList.length === 0) {
+        pGrid.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-6 text-center text-xs text-slate-500">선택하신 조건의 프리미엄 실행사가 없습니다. 아래 전체 인증 실행사를 확인해 보세요.</div>`;
+      } else {
+        pGrid.innerHTML = premiumList.map(a => `
+          <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between relative">
+            <span class="absolute top-3.5 right-3.5 text-[10px] font-semibold px-1.5 py-0.5 rounded bg-slate-100 text-slate-400">광고</span>
+            <div>
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-11 h-11 rounded-xl ${a.color} text-white font-extrabold text-sm flex items-center justify-center shrink-0 shadow-sm">${a.code}</div>
+                <div class="min-w-0">
+                  <div class="text-sm font-extrabold text-slate-900 truncate">${a.name}</div>
+                  <div class="text-[11px] text-slate-500 truncate">${a.categories.slice(0,2).join(' · ')}</div>
+                </div>
+              </div>
+
+              <div class="inline-flex items-center gap-1 text-[11px] font-bold text-amber-700 bg-amber-50 border border-amber-200/70 px-2 py-0.5 rounded-md mb-2.5">
+                <span>✓ 대표 인증</span>
+                <span class="text-amber-500">•</span>
+                <span>${a.verifiedDate}</span>
+              </div>
+
+              <div class="bg-slate-50 rounded-xl p-3 text-xs text-slate-600 leading-relaxed mb-4 border border-slate-100">
+                <p>${a.reviewerComment}</p>
+                <div class="text-[11px] font-semibold text-slate-400 mt-1.5">— ${a.reviewer}</div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-1 text-center py-2.5 border-y border-slate-100 mb-3">
+                <div>
+                  <div class="text-xs font-extrabold text-slate-900">${a.jobs.toLocaleString()}건</div>
+                  <div class="text-[10px] text-slate-400">누적 작업</div>
+                </div>
+                <div class="border-x border-slate-100">
+                  <div class="text-xs font-extrabold text-slate-900">${a.response}</div>
+                  <div class="text-[10px] text-slate-400">평균 응답</div>
+                </div>
+                <div>
+                  <div class="text-xs font-extrabold text-brand-600">${a.retention}%</div>
+                  <div class="text-[10px] text-slate-400">재계약률</div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-[11px] text-slate-400">시작 단가</span>
+                <span class="text-sm font-extrabold text-brand-600">${a.price}</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <button onclick="openModal('quoteModal', '${a.name} 견적 문의')" class="py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition">견적 문의</button>
+                <button onclick="showToast('${a.name} 카카오톡 오픈채팅 상담으로 연결됩니다.')" class="py-2 rounded-lg bg-amber-300 hover:bg-amber-400 text-slate-900 text-xs font-bold transition">카톡 상담</button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // 전체 인증 실행사 리스트 렌더링
+      const dir = document.getElementById('directoryList');
+      const empty = document.getElementById('emptyState');
+      if (filtered.length === 0) {
+        dir.innerHTML = '';
+        empty.classList.remove('hidden');
+      } else {
+        empty.classList.add('hidden');
+        dir.innerHTML = filtered.map(a => `
+          <div class="bg-white rounded-2xl border border-slate-200/80 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-brand-300 transition">
+            <div class="flex items-start sm:items-center gap-3.5 min-w-0">
+              <div class="w-11 h-11 rounded-xl ${a.color} text-white font-extrabold text-sm flex items-center justify-center shrink-0">${a.code}</div>
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-sm sm:text-base font-extrabold text-slate-900">${a.name}</span>
+                  <span class="text-[10px] font-bold text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded">대표 인증 · ${a.verifiedDate}</span>
+                </div>
+                <p class="text-xs text-slate-600 mt-1 truncate">${a.summary}</p>
+                <div class="flex flex-wrap gap-1.5 mt-1.5">
+                  ${a.tags.map(t => `<span class="text-[10px] font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded">${t}</span>`).join('')}
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between sm:justify-end gap-4 shrink-0 pt-3 sm:pt-0 border-t sm:border-t-0 border-slate-100">
+              <div class="text-left sm:text-right">
+                <div class="text-sm font-extrabold text-brand-600">${a.price}</div>
+                <div class="text-[11px] text-slate-400">누적 ${a.jobs.toLocaleString()}건 · 재계약 ${a.retention}%</div>
+              </div>
+              <button onclick="openModal('quoteModal', '${a.name} 견적 문의')" class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition shrink-0">
+                견적 문의
+              </button>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    // 검색 입력 동기화
+    ['pcSearchInput', 'mobileSearchInput'].forEach(id => {
+      document.getElementById(id).addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        document.getElementById('pcSearchInput').value = searchQuery;
+        document.getElementById('mobileSearchInput').value = searchQuery;
+        renderAll();
+      });
+    });
+
+    // 모달 제어
+    function openModal(id, titleText) {
+      if (titleText && id === 'quoteModal') {
+        document.getElementById('quoteModalTitle').textContent = titleText;
+      }
+      const m = document.getElementById(id);
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+    function handleFormSubmit(e, modalId, msg) {
+      e.preventDefault();
+      e.target.reset();
+      closeModal(modalId);
+      showToast(msg);
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add('hidden'), 3200);
+    }
+
+    // 초기 렌더링
+    renderAll();
+  </script>
 </body>
 </html>
