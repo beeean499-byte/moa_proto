@@ -6,7 +6,7 @@ const AGENCIES = [
     colorText: '#0369a1',
     name: '온앤어스 마케팅',
     categories: ['블로그', '리뷰', '인스타'],
-    quote: '매출이 확실히 늘었어요! 책임감 있는 소통이 강점입니다.',
+    quote: '전문성과 책임감 있는 서비스로 광고 효율이 크게 올랐습니다.',
     works: 560,
     response: '15분',
     retention: '98%'
@@ -83,7 +83,7 @@ function renderAgencies() {
 
   if (list.length === 0) {
     agencyGrid.innerHTML =
-      '<div style="grid-column:1/-1;text-align:center;padding:36px;color:#64748b;">조건에 맞는 실행사가 없습니다. 전체 보기로 초기화해 보세요.</div>';
+      '<div style="grid-column:1/-1;text-align:center;padding:24px;color:#64748b;font-size:12px;">조건에 맞는 실행사가 없습니다.</div>';
     return;
   }
 
@@ -94,13 +94,13 @@ function renderAgencies() {
         <div class="agency-top">
           <div class="logo-tile" style="background:${a.colorBg};color:${a.colorText};">${a.code}</div>
           <div>
+            <span class="cert-badge">대표 인증</span>
             <div class="agency-name">${a.name}</div>
-            <span class="cert-badge">★ 대표 인증</span>
           </div>
         </div>
         <div class="agency-quote">“${a.quote}”</div>
         <div class="agency-meta">
-          누적 작업 <strong>${a.works}건</strong> · 평균 응답 <strong>${a.response}</strong> · 재계약률 <strong>${a.retention}</strong>
+          누적 <strong>${a.works}건</strong> · 응답 <strong>${a.response}</strong> · 재계약 <strong>${a.retention}</strong>
         </div>
         <div class="agency-btns">
           <button type="button" class="btn btn-primary" onclick="openModal('${a.name} 견적 문의')">견적 문의</button>
@@ -112,7 +112,7 @@ function renderAgencies() {
     .join('');
 }
 
-// 1분 맞춤 추천 칩 선택
+// PC 칩 선택
 document.querySelectorAll('.chip-list').forEach((groupEl) => {
   const key = groupEl.dataset.group;
   groupEl.addEventListener('click', (e) => {
@@ -124,6 +124,11 @@ document.querySelectorAll('.chip-list').forEach((groupEl) => {
   });
 });
 
+// 모바일 셀렉트 선택 동기화
+document.getElementById('mField').addEventListener('change', (e) => { state.field = e.target.value; });
+document.getElementById('mGoal').addEventListener('change', (e) => { state.goal = e.target.value; });
+document.getElementById('mBudget').addEventListener('change', (e) => { state.budget = e.target.value; });
+
 // 1분 맞춤 추천 실행사 보기
 document.getElementById('recommendBtn').addEventListener('click', () => {
   state.filterCategory = state.field;
@@ -131,7 +136,7 @@ document.getElementById('recommendBtn').addEventListener('click', () => {
   document.getElementById('agencies').scrollIntoView({ behavior: 'smooth' });
 });
 
-// 7개 카테고리 클릭 필터
+// 카테고리 클릭 필터
 document.querySelectorAll('.cat-card').forEach((card) => {
   card.addEventListener('click', () => {
     document.querySelectorAll('.cat-card').forEach((c) => c.classList.remove('selected'));
@@ -142,7 +147,7 @@ document.querySelectorAll('.cat-card').forEach((card) => {
   });
 });
 
-// 초기화 버튼
+// 초기화
 resetFilterBtn.addEventListener('click', () => {
   state.filterCategory = null;
   state.keyword = '';
@@ -161,8 +166,9 @@ function runSearch(val) {
 document.getElementById('searchBtn').addEventListener('click', () => {
   runSearch(document.getElementById('searchInput').value);
 });
-document.getElementById('mobileSearchBtn').addEventListener('click', () => {
-  runSearch(document.getElementById('mobileSearchInput').value);
+document.getElementById('mobileSearchInput').addEventListener('input', (e) => {
+  state.keyword = e.target.value;
+  renderAgencies();
 });
 
 // 모달 제어
