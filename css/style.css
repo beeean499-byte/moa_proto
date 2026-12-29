@@ -222,7 +222,7 @@ body {
 }
 
 /* =========================================================
-   마케팅 실행사 찾기 (7대 분야 + 3D 아이콘)
+   마케팅 실행사 찾기 (7대 분야 + 3D 아이콘 확대 & 텍스트 축소)
    ========================================================= */
 .section { padding: 44px 0; }
 .section-agencies { background: #f8fafc; }
@@ -263,12 +263,12 @@ body {
   background: #f1f5f9;
   border: 2px solid transparent;
   border-radius: 16px;
-  padding: 22px 10px;
+  padding: 20px 10px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: 10px;
   cursor: pointer;
   font-family: inherit;
   transition: transform 0.15s, border-color 0.15s;
@@ -279,18 +279,22 @@ body {
   background: #f0fdfa;
 }
 
-/* 3D 입체 아이콘 타일 */
+/* 3D 입체 아이콘 타일 (PC 확대: 68px) */
 .icon-3d {
-  width: 54px;
-  height: 54px;
-  border-radius: 15px;
+  width: 68px;
+  height: 68px;
+  border-radius: 18px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 24px;
+  font-size: 30px;
   font-weight: 900;
   color: #fff;
   box-shadow: 0 8px 14px rgba(15, 23, 42, 0.14), inset 0 2px 3px rgba(255, 255, 255, 0.45);
+}
+.icon-3d svg {
+  width: 30px;
+  height: 30px;
 }
 .icon-blog { background: linear-gradient(145deg, #4ade80, #16a34a); }
 .icon-review { background: linear-gradient(145deg, #60a5fa, #2563eb); }
@@ -301,11 +305,12 @@ body {
 .icon-cpa { background: linear-gradient(145deg, #38bdf8, #0284c7); }
 
 .cat-title {
-  font-size: 13px;
-  font-weight: 800;
+  font-size: 11.5px;
+  font-weight: 700;
   color: #111827;
   text-align: center;
   line-height: 1.3;
+  letter-spacing: -0.02em;
 }
 
 /* =========================================================
@@ -591,7 +596,9 @@ body {
   border-radius: 999px;
 }
 
-/* 모달 */
+/* =========================================================
+   모달
+   ========================================================= */
 .modal {
   position: fixed;
   inset: 0;
@@ -657,142 +664,6 @@ body {
   font-weight: 800;
   cursor: pointer;
   font-family: inherit;
-}
-
-/* =========================================================
-   모바일 전용 스타일 (모바일 메인 배너 실사 투명 블렌딩 포함)
-   ========================================================= */
-@media (max-width: 960px) {
-  .container { padding: 0 14px; }
-  .pc-only, .pc-only-block, .pc-only-flex, .pc-only-inline, .main-nav { display: none !important; }
-  .mo-only-block { display: block; }
-  .mo-only-inline { display: inline; }
-  .mo-br { display: inline; }
-
-  .header-inner { height: 58px; }
-  .brand-title { font-size: 18px; }
-  .brand-accent-bar { width: 64px; height: 2.5px; }
-  .btn-login-outline { padding: 6px 11px; font-size: 12px; }
-  .btn-entry { padding: 7px 13px; font-size: 12px; }
-
-  .mobile-search-wrap { display: block; }
-  .mobile-search-wrap .search-box { width: 100%; border-radius: 10px; }
-  .mobile-search-wrap .search-box input { width: 100%; }
-
-  /* 모바일 히어로: 전체 배경에 실사 이미지가 은은하고 투명하게 깔림 */
-  .hero { padding: 28px 0; }
-  .hero-photo-layer {
-    width: 100%;
-    opacity: 0.28;
-    background-position: center;
-  }
-  .hero-overlay-layer {
-    background: linear-gradient(180deg, rgba(13, 110, 102, 0.82) 0%, rgba(15, 118, 110, 0.88) 100%);
-  }
-  .hero-title { font-size: 22px; line-height: 1.35; }
-  .hero-pill { font-size: 11px; margin-bottom: 10px; }
-
-  /* 모바일 카테고리: 4열 (윗줄 4 + 아랫줄 3) */
-  .section { padding: 24px 0; }
-  .section-head { margin-bottom: 14px; }
-  .section-head h2 { font-size: 18px; }
-  .category-grid { grid-template-columns: repeat(4, 1fr); gap: 8px; }
-  .cat-card { padding: 12px 4px; gap: 7px; border-radius: 12px; }
-  .icon-3d { width: 42px; height: 42px; font-size: 18px; border-radius: 12px; }
-  .cat-title { font-size: 11px; letter-spacing: -0.03em; }
-
-  /* 모바일 실행사 카드: 2열 */
-  .agency-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-  .agency-banner { height: 96px; }
-  .agency-body { padding: 12px 10px; }
-  .agency-name { font-size: 14px; }
-  .agency-desc { font-size: 11px; }
-  .btn-detail { padding: 7px; font-size: 12px; border-color: var(--teal); color: var(--teal); }
-
-  .verify-grid { grid-template-columns: 1fr; gap: 8px; }
-
-  /* 모바일 하단 노란색 카카오톡 배너 */
-  .kakao-cta-section {
-    background: #facc15;
-    color: #111827;
-    padding: 20px 14px;
-  }
-  .kakao-cta-title {
-    font-size: 17px;
-    font-weight: 800;
-    margin-bottom: 4px;
-  }
-  .btn-kakao-direct {
-    width: 100%;
-    background: var(--kakao-brown);
-    color: #fff;
-    font-size: 14px;
-    padding: 13px 16px;
-  }
-  .btn-kakao-direct .talk-bubble {
-    background: var(--kakao-yellow);
-    color: #191919;
-  }
-
-  /* 모바일 하단 고정 5개 탭바 */
-  body { padding-bottom: 62px; }
-  .mobile-tabbar {
-    position: fixed;
-    bottom: 0; left: 0; right: 0;
-    height: 60px;
-    background: #fff;
-    border-top: 1px solid var(--border);
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    align-items: center;
-    z-index: 60;
-  }
-  .tab-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-decoration: none;
-    color: #475569;
-    background: transparent;
-    border: none;
-    font-size: 11px;
-    font-weight: 600;
-    cursor: pointer;
-    font-family: inherit;
-    gap: 3px;
-  }
-  .tab-item.active { color: var(--teal); }
-
-  /* 모바일 입점사 로그인 페이지 */
-  .login-main { padding: 18px 14px; }
-  .login-card-shell {
-    grid-template-columns: 1fr;
-    background: transparent;
-    box-shadow: none;
-    gap: 14px;
-  }
-  .login-info-panel {
-    border-radius: 16px;
-    padding: 20px;
-  }
-  .login-info-panel h1 { font-size: 21px; margin-bottom: 4px; }
-  .login-mo-sub { font-size: 12px; color: #ccfbf1; }
-  .login-form-panel {
-    background: #fff;
-    border-radius: 16px;
-    padding: 24px 18px;
-    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
-  }
-  .login-form-panel h2 { text-align: center; font-size: 19px; }
-  .login-divider { display: none; }
-  .login-kakao-ask {
-    text-align: center;
-    font-size: 13px;
-    font-weight: 700;
-    margin: 18px 0 10px;
-  }
-  .btn-kakao-login { border-radius: 10px; font-size: 14px; }
 }
 
 /* =========================================================
@@ -956,7 +827,143 @@ body {
 }
 .btn-call-direct:hover { background: #0d5c56; }
 
+/* =========================================================
+   모바일 전용 스타일 (모바일 메인 배너 실사 투명 블렌딩 포함)
+   ========================================================= */
 @media (max-width: 960px) {
+  .container { padding: 0 14px; }
+  .pc-only, .pc-only-block, .pc-only-flex, .pc-only-inline, .main-nav { display: none !important; }
+  .mo-only-block { display: block; }
+  .mo-only-inline { display: inline; }
+  .mo-br { display: inline; }
+
+  .header-inner { height: 58px; }
+  .brand-title { font-size: 18px; }
+  .brand-accent-bar { width: 64px; height: 2.5px; }
+  .btn-login-outline { padding: 6px 11px; font-size: 12px; }
+  .btn-entry { padding: 7px 13px; font-size: 12px; }
+
+  .mobile-search-wrap { display: block; }
+  .mobile-search-wrap .search-box { width: 100%; border-radius: 10px; }
+  .mobile-search-wrap .search-box input { width: 100%; }
+
+  /* 모바일 히어로: 전체 배경에 실사 이미지가 은은하고 투명하게 깔림 */
+  .hero { padding: 28px 0; }
+  .hero-photo-layer {
+    width: 100%;
+    opacity: 0.28;
+    background-position: center;
+  }
+  .hero-overlay-layer {
+    background: linear-gradient(180deg, rgba(13, 110, 102, 0.82) 0%, rgba(15, 118, 110, 0.88) 100%);
+  }
+  .hero-title { font-size: 22px; line-height: 1.35; }
+  .hero-pill { font-size: 11px; margin-bottom: 10px; }
+
+  /* 모바일 카테고리: 4열 (아이콘 확대 52px + 텍스트 축소 10px) */
+  .section { padding: 24px 0; }
+  .section-head { margin-bottom: 14px; }
+  .section-head h2 { font-size: 18px; }
+  .category-grid { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .cat-card { padding: 12px 4px; gap: 6px; border-radius: 12px; }
+  .icon-3d { width: 52px; height: 52px; font-size: 23px; border-radius: 14px; }
+  .icon-3d svg { width: 24px; height: 24px; }
+  .cat-title { font-size: 10px; letter-spacing: -0.03em; }
+
+  /* 모바일 실행사 카드: 2열 */
+  .agency-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .agency-banner { height: 96px; }
+  .agency-body { padding: 12px 10px; }
+  .agency-name { font-size: 14px; }
+  .agency-desc { font-size: 11px; }
+  .btn-detail { padding: 7px; font-size: 12px; border-color: var(--teal); color: var(--teal); }
+
+  .verify-grid { grid-template-columns: 1fr; gap: 8px; }
+
+  /* 모바일 하단 노란색 카카오톡 배너 */
+  .kakao-cta-section {
+    background: #facc15;
+    color: #111827;
+    padding: 20px 14px;
+  }
+  .kakao-cta-title {
+    font-size: 17px;
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+  .btn-kakao-direct {
+    width: 100%;
+    background: var(--kakao-brown);
+    color: #fff;
+    font-size: 14px;
+    padding: 13px 16px;
+  }
+  .btn-kakao-direct .talk-bubble {
+    background: var(--kakao-yellow);
+    color: #191919;
+  }
+
+  /* 모바일 하단 고정 5개 탭바 */
+  body { padding-bottom: 62px; }
+  .mobile-tabbar {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    height: 60px;
+    background: #fff;
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    align-items: center;
+    z-index: 60;
+  }
+  .tab-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: #475569;
+    background: transparent;
+    border: none;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    gap: 3px;
+  }
+  .tab-item.active { color: var(--teal); }
+
+  /* 모바일 입점사 로그인 페이지 */
+  .login-main { padding: 18px 14px; }
+  .login-card-shell {
+    grid-template-columns: 1fr;
+    background: transparent;
+    box-shadow: none;
+    gap: 14px;
+  }
+  .login-info-panel {
+    border-radius: 16px;
+    padding: 20px;
+  }
+  .login-info-panel h1 { font-size: 21px; margin-bottom: 4px; }
+  .login-mo-sub { font-size: 12px; color: #ccfbf1; }
+  .login-form-panel {
+    background: #fff;
+    border-radius: 16px;
+    padding: 24px 18px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+  }
+  .login-form-panel h2 { text-align: center; font-size: 19px; }
+  .login-divider { display: none; }
+  .login-kakao-ask {
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    margin: 18px 0 10px;
+  }
+  .btn-kakao-login { border-radius: 10px; font-size: 14px; }
+
+  /* 모바일 상세페이지 */
   .detail-hero-banner { padding: 32px 0; }
   .detail-hero-inner h1 { font-size: 24px; }
   .detail-content-grid {
