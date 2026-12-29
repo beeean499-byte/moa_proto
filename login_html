@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>입점사 로그인 - 실행사 모아 파트너 센터</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="login-page-body">
+  <!-- 로그인 전용 헤더 -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="실행사 모아 홈">
+        <span class="brand-text-wrap">
+          <span class="brand-title"><strong>실행사</strong> <span class="teal">모아</span></span>
+          <span class="brand-accent-bar" aria-hidden="true"></span>
+          <span class="brand-sub">실행사 매칭 에이전시</span>
+        </span>
+      </a>
+      <a href="index.html" class="login-back-link">
+        <span class="pc-only-inline">메인으로 돌아가기</span>
+        <span class="mo-only-inline">메인으로</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- 로그인 메인 영역 -->
+  <main class="login-main">
+    <div class="login-card-shell">
+      <!-- 좌측/상단 틸 파트너 센터 패널 -->
+      <div class="login-info-panel">
+        <span class="partner-pill">대표 인증</span>
+        <h1 class="pc-only-block">입점사 전용<br />파트너 센터</h1>
+        <h1 class="mo-only-block">파트너 센터</h1>
+        <p class="mo-only-block login-mo-sub">입점사 전용 관리 및 광고주 문의 확인</p>
+
+        <ul class="partner-features pc-only-block">
+          <li>• 실시간 광고주 문의 확인</li>
+          <li>• 업체 배너 및 포트폴리오 관리</li>
+          <li>• 인증 배지 및 등급 현황 조회</li>
+        </ul>
+
+        <div class="shield-3d pc-only-block" aria-hidden="true">🛡️</div>
+      </div>
+
+      <!-- 우측/하단 로그인 폼 -->
+      <div class="login-form-panel">
+        <h2>입점사 로그인</h2>
+        <form id="loginForm" class="login-form">
+          <input type="text" id="partnerId" placeholder="입점사 아이디 (또는 사업자번호)" required />
+          <input type="password" id="partnerPw" placeholder="비밀번호" required />
+
+          <div class="login-options">
+            <label class="keep-login">
+              <input type="checkbox" /> 로그인 상태 유지
+            </label>
+            <a href="#find" class="find-link" onclick="alert('아이디·비밀번호 찾기는 카카오톡 고객센터로 문의해 주세요.'); return false;">아이디/비밀번호 찾기</a>
+          </div>
+
+          <button type="submit" class="btn-login-submit">로그인</button>
+        </form>
+
+        <div class="login-divider"><span>∨</span></div>
+
+        <p class="login-kakao-ask mo-only-block">아직 입점 전이신가요?</p>
+        <a href="https://open.kakao.com/o/YOUR_KAKAO_LINK" target="_blank" rel="noopener noreferrer" class="btn-kakao-login">
+          <span class="talk-bubble">TALK</span>
+          <span class="pc-only-inline">아직 입점 전이신가요? 카카오톡으로 입점문의</span>
+          <span class="mo-only-inline">카카오톡으로 입점문의</span>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      alert('입점사 인증 정보를 확인 중입니다. (실제 운영 서버 연동 시 파트너 대시보드로 이동합니다)');
+    });
+  </script>
+</body>
+</html>
