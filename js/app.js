@@ -4,6 +4,8 @@ const AGENCIES = [
     name: '온앤어스',
     kicker: '블로그 · 체험단 전문 실행사',
     image: 'https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=1200&q=80',
+    detailImage: 'images/detail_onandus.png',
+    detailCaption: '온앤어스 — 실사용자 리뷰어 풀 기반 블로그·체험단 직접 운영 프로세스',
     categories: ['블로그', '리뷰'],
     desc: '블로그 체험단 · 실사용 리뷰 배포 전문',
     tags: ['#자체체험단', '#실사용리뷰', '#원고직접작성'],
@@ -26,6 +28,8 @@ const AGENCIES = [
     name: '플랜비 검색랩',
     kicker: '검색 로직 · 플레이스 전문 실행사',
     image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80',
+    detailImage: 'images/detail_planb.png',
+    detailCaption: '플랜비 검색랩 — 네이버 플레이스·키워드 검색 점유율 최적화 시스템',
     categories: ['블로그', '상위노출'],
     desc: '네이버 플레이스 · 키워드 상위노출 전문',
     tags: ['#플레이스상위', '#검색최적화', '#직접실행'],
@@ -48,6 +52,8 @@ const AGENCIES = [
     name: '브릿지 스튜디오',
     kicker: '숏폼 · 인스타 바이럴 전문 실행사',
     image: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1200&q=80',
+    detailImage: 'images/detail_bridge.png',
+    detailCaption: '브릿지 스튜디오 — 자체 스튜디오 촬영 및 숏폼·릴스 바이럴 시딩',
     categories: ['인스타'],
     desc: '인스타 릴스 · 숏폼 바이럴 시딩 전문',
     tags: ['#자체스튜디오', '#릴스제작', '#인플루언서시딩'],
@@ -70,6 +76,8 @@ const AGENCIES = [
     name: '커머스 팩토리',
     kicker: '쇼핑몰 · 퍼포먼스 전문 실행사',
     image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1200&q=80',
+    detailImage: 'images/detail_commerce.png',
+    detailCaption: '커머스 팩토리 — 네이버·쿠팡 쇼핑 구매전환 및 ROAS 퍼포먼스 최적화',
     categories: ['네이버쇼핑', '쿠팡쇼핑', 'CPA'],
     desc: '네이버·쿠팡 쇼핑 구매전환 광고 전문',
     tags: ['#쇼핑검색광고', '#로켓그로스', '#ROAS최적화'],
@@ -130,7 +138,6 @@ if (agencyGrid) {
           <div class="agency-body">
             <h3 class="agency-name">${a.name}</h3>
             <p class="agency-desc">${a.desc}</p>
-            <!-- 새 페이지(detail.html)로 이동 -->
             <a href="detail.html?id=${a.id}" class="btn-detail" style="display:block;text-align:center;text-decoration:none;">상세보기</a>
           </div>
         </article>
@@ -187,7 +194,7 @@ const detailContainer = document.getElementById('detailPageContainer');
 if (detailContainer) {
   const params = new URLSearchParams(window.location.search);
   const id = Number(params.get('id')) || 1;
-  const agency = AGENCIES.find((item) => item.id === id) || AGENCIES[0];
+  const agency = AGENCIES.find((item) => item.id === id) || AGENCIES;
 
   document.title = `${agency.name} - 실행사 모아`;
 
@@ -196,7 +203,7 @@ if (detailContainer) {
     <section class="detail-hero-banner" style="background-image:url('${agency.image}');">
       <div class="detail-hero-overlay"></div>
       <div class="container detail-hero-inner">
-        <span class="badge-cert">★ 현직 대표 5단계 인증 완료</span>
+        <span class="badge-cert">현직 대표 5단계 인증 완료</span>
         <p class="detail-kicker">${agency.kicker}</p>
         <h1>${agency.name}</h1>
         <p class="detail-sub">${agency.desc}</p>
@@ -206,9 +213,23 @@ if (detailContainer) {
       </div>
     </section>
 
-    <!-- 본문 2단 구성 (좌: 소개·강점·포트폴리오·프로세스 / 우: 직거래 연결 카드) -->
+    <!-- 본문 2단 구성 -->
     <section class="container detail-content-grid">
       <div class="detail-left">
+        <!-- 업체별 맞춤형 창작 상세 이미지 -->
+        <div class="detail-box">
+          <h2>업체 소개 비주얼</h2>
+          <div class="detail-showcase-wrap">
+            <img
+              src="${agency.detailImage}"
+              alt="${agency.name} 상세 소개 이미지"
+              class="detail-showcase-img"
+              onerror="this.onerror=null;this.src='${agency.image}';"
+            />
+            <p class="detail-showcase-caption">${agency.detailCaption}</p>
+          </div>
+        </div>
+
         <div class="detail-box">
           <h2>업체 소개</h2>
           <p>${agency.intro}</p>
